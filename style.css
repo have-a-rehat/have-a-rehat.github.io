@@ -278,3 +278,27 @@
   .intent-strip { grid-template-columns: 1fr; }
   .project-section { grid-template-columns: 1fr; }
 }
+
+.curated-hero-summary { max-width: 42rem; margin-top: 1.1rem; }
+.curated-action {
+  display: inline-block;
+  padding: .5rem .8rem;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.curated-action:hover { text-decoration: underline; text-underline-offset: .2em; }
+.curated-section { padding: clamp(32px, 5vw, 58px) 0; }
+.curated-section h2 {
+  font-size: clamp(1.9rem, 4vw, 3.45rem);
+  letter-spacing: -.045em;
+  margin-bottom: 1rem;
+}
+.curated-section p + p, .curated-section dl + p, .edit-categories + p { margin-top: .8rem; }
+.curated-section .detail-facts { max-width: 640px; }
+.edit-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; }
+.edit-categories article { padding: 1.25rem; background: var(--green); }
+.edit-categories h3 { margin-bottom: .45rem; }
+.edit-categories p { color: var(--muted); }
+@media (max-width: 480px) { .edit-categories { grid-template-columns: 1fr; } }
