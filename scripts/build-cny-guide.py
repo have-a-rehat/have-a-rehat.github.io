@@ -127,18 +127,18 @@ def build(lang):
            "工作坊、展覽、家庭合照與集章探索。")),
     ]
     more_cards = []
-    for path, theme, mark, name, sub in [
-        ("xmas-market/", "xmas", "✳", "Xmas Market", t("Christmas market", "聖誕市集")),
-        ("new-years-eve-market/", "nye", "◐", "New Year’s Eve Market", t("New Year’s Eve market", "跨年市集")),
-        ("sireh-market/", "sireh", "❋", "The Farmers’ Market", "A Little Closer to Nature"),
+    for path, theme, name, sub in [
+        ("xmas-market/", "xmas", "Xmas Market", t("Christmas market", "聖誕市集")),
+        ("new-years-eve-market/", "nye", "New Year’s Eve Market", t("New Year’s Eve market", "跨年市集")),
+        ("sireh-market/", "sireh", "The Farmers’ Market", "A Little Closer to Nature"),
     ]:
         if en:
             path += "en/"
         more_cards.append(
             f'<a class="market-card {theme}" href="{prefix}{path}">'
-            f'<div class="card-top"><span aria-hidden="true" class="mark">{mark}</span></div>'
+            f'<div class="card-top"><span aria-hidden="true" class="mark mark-{theme}"></span></div>'
             f'<div><strong>{name}</strong><span class="card-foot">{sub}'
-            '<span aria-hidden="true">↗</span></span></div></a>'
+            '<span aria-hidden="true" class="ui-arrow-up-right"></span></span></div></a>'
         )
     instagram = DATA["instagram"]
     weekend_route = next(route for route in DATA["recruitment"] if route["id"] == "weekend-market")
@@ -223,6 +223,7 @@ def build(lang):
   <title>{t("CNY Market — New Year, New Yang", "新春市集｜過年，就該這羊！")} | HAVE A REHAT</title>
   <link rel="alternate" hreflang="en" href="{local}en/" />
   <link rel="alternate" hreflang="zh-Hant" href="{local or "./"}" />
+  <link rel="icon" href="{prefix}favicon.ico" sizes="any">
   <link rel="stylesheet" href="{prefix}style.css">
   <link rel="stylesheet" href="{local}guide.css">
 </head>
@@ -245,7 +246,7 @@ def build(lang):
       {site(campaign, t("Festival overview", "新春企劃總覽"), "event-recruit-link")}
     </div>
   </div>
-  <span class="mark" aria-hidden="true">✺</span>
+  <span class="mark mark-cny" aria-hidden="true"></span>
 </section>
 <nav class="guide-jump" aria-label="{t("In this guide", "本頁導覽")}">
   {jump_links} {link("#recruitment", t("Vendor Recruitment", "市集招募"))}
