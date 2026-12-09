@@ -206,7 +206,6 @@ def build(lang):
 {navigation}
 <main id="content" class="frame">
 <div class="guide-toolbar">
-  {site(campaign + "#event-highlights", t("← Back to 2027 New Year Festival", "← 返回 2027 New Year Festival"), "crumb")}
   <nav class="guide-language" aria-label="{t("Language", "語言")}">{switch}</nav>
 </div>
 <section class="event-hero cny" id="hero-banner">

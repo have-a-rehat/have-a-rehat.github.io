@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vendor and Partner Recruitment | HAVE A REHAT</title>
 <link rel="stylesheet" href="../style.css"></head>
-<body>
+<body class="recruitment-page">
 <a class="skip" href="#content">Skip to content</a>
 <header class="frame mast site-mast" data-site-header>
   <a class="wordmark" href="../">HAVE A REHAT</a>
@@ -11,6 +11,15 @@
     <details>
       <summary aria-label="Menu"><span class="site-menu-icon" aria-hidden="true"></span></summary>
       <div class="site-menu-panel">
+        <div>
+          <p class="site-menu-heading">Visit and participate</p>
+          <ul>
+            <li><a href="../#programme-collaboration">Programme Collaboration</a></li>
+            <li><a href="../plan-a-visit/">Plan a visit</a></li>
+            <li><a href="../book-an-experience/">Book an experience</a></li>
+            <li><a href="../recruitment/">Become a vendor</a></li>
+          </ul>
+        </div>
         <div>
           <p class="site-menu-heading">Market</p>
           <ul>
@@ -30,34 +39,28 @@
             <li><a href="../new-year-wardrobe/en/">CNY Exclusive New Year Wardrobe</a></li>
           </ul>
         </div>
-        <div>
-          <p class="site-menu-heading">Visit and participate</p>
-          <ul>
-            <li><a href="../#programme-collaboration">Programme Collaboration</a></li>
-            <li><a href="../plan-a-visit/">Plan a visit</a></li>
-            <li><a href="../book-an-experience/">Book an experience</a></li>
-            <li><a href="../recruitment/">Become a vendor</a></li>
-          </ul>
-        </div>
       </div>
     </details>
   </nav>
 </header>
 <main id="content" class="frame">
-<a class="crumb" href="../#participate">← Back to HAVE A REHAT · Get Involved</a>
-<section class="recruit-intro">
-  <h1>Vendor and Partner Recruitment</h1>
-  <p>Open the application form or explore who can apply, how it works and what to prepare.<span class="zh-note" lang="zh-Hant">可直接填寫申請表，也可以先查看招募對象、合作方式與所需資料。</span></p>
-  <p class="recruit-jump"><a class="cta" href="#programme-collaborations">View open programme slots</a></p>
+<section class="recruit-intro" aria-labelledby="recruitment-title">
+  <h1 id="recruitment-title">Vendor and Partner Recruitment</h1>
+  <p class="recruit-summary">Open the application form or explore who can apply, how it works and what to prepare.<span class="zh-note" lang="zh-Hant">可直接填寫申請表，也可以先查看招募對象、合作方式與所需資料。</span></p>
+  <p class="recruit-jump"><a href="#programme-collaborations">View open programme slots <span aria-hidden="true">↓</span></a></p>
 </section>
-<div class="home-columns recruit-overview">
+<div class="recruit-overview">
   <section id="markets" aria-labelledby="market-recruit-title">
     <header class="column-head"><h2 id="market-recruit-title">Market</h2></header>
     <p>Unless stated otherwise, applications close one week before each market date. Cutoffs follow Malaysia time.<span class="zh-note" lang="zh-Hant">除另有註明外，各場次於開市前一週截止申請，以馬來西亞時間為準。</span></p>
     <div class="market-deadlines">
       <article class="market-deadline" id="xmas-market-deadlines" data-market-deadlines>
-        <div class="market-deadline-heading"><h3>Xmas Market</h3><span class="recruit-badge" data-deadline-status>Application dates</span></div>
+        <div class="market-deadline-heading"><h3>Xmas Market</h3></div>
         <p>Festive brands and stallholders<span class="zh-note" lang="zh-Hant">節慶選物品牌與攤主</span></p>
+        <div class="market-deadline-countdown">
+          <span>Application deadline</span>
+          <strong data-deadline-status>See dates below</strong>
+        </div>
         <ul class="market-cutoffs" aria-label="Xmas Market application cutoffs">
           <li><span>Apply by</span><time datetime="2026-12-12" data-application-cutoff>12 Dec 2026</time></li>
         </ul>
@@ -67,8 +70,12 @@
         </div>
       </article>
       <article class="market-deadline" id="nye-market-deadlines" data-market-deadlines>
-        <div class="market-deadline-heading"><h3>New Year’s Eve Market</h3><span class="recruit-badge" data-deadline-status>Application dates</span></div>
+        <div class="market-deadline-heading"><h3>New Year’s Eve Market</h3></div>
         <p>Year-end brands and stallholders<span class="zh-note" lang="zh-Hant">年末選物品牌與攤主</span></p>
+        <div class="market-deadline-countdown">
+          <span>Application deadline</span>
+          <strong data-deadline-status>See dates below</strong>
+        </div>
         <ul class="market-cutoffs" aria-label="New Year’s Eve Market application cutoffs">
           <li><span>Apply by</span><time datetime="2026-12-24" data-application-cutoff>24 Dec 2026</time></li>
         </ul>
@@ -78,8 +85,12 @@
         </div>
       </article>
       <article class="market-deadline" id="cny-market-deadlines" data-market-deadlines>
-        <div class="market-deadline-heading"><h3>CNY Market</h3><span class="recruit-badge" data-deadline-status>Application dates</span></div>
+        <div class="market-deadline-heading"><h3>CNY Market</h3></div>
         <p>Lunar New Year goods and gifts<span class="zh-note" lang="zh-Hant">年貨與新春選物品牌</span></p>
+        <div class="market-deadline-countdown">
+          <span>Application deadline</span>
+          <strong data-deadline-status>See dates below</strong>
+        </div>
         <p class="cutoff-title">Application deadlines by session</p>
         <ul class="market-cutoffs" aria-label="CNY Market application cutoffs">
           <li><span>Local Makers</span><time datetime="2026-12-26" data-application-cutoff>26 Dec 2026</time></li>
@@ -94,9 +105,18 @@
         </div>
       </article>
       <article class="market-deadline" id="farmers-market-deadlines" data-market-deadlines>
-        <div class="market-deadline-heading"><h3>The Farmers’ Market</h3><span class="recruit-badge" data-deadline-status>Application dates</span></div>
+        <div class="market-deadline-heading"><h3>The Farmers’ Market</h3></div>
         <p>Local makers and stallholders<span class="zh-note" lang="zh-Hant">在地創作者與攤主</span></p>
-        <p class="early-bird-note" id="farmers-early-bird"><strong>Early Bird rate until</strong> <time datetime="2027-01-31">31 January 2027</time><span class="zh-note" lang="zh-Hant">1 月 31 日為早鳥優惠截止日；一般申請截止日見下方。</span></p>
+        <div class="market-deadline-countdown">
+          <span>Application deadline</span>
+          <strong data-deadline-status>See dates below</strong>
+        </div>
+        <aside class="early-bird-note" id="farmers-early-bird" aria-labelledby="farmers-early-bird-title">
+          <h4 id="farmers-early-bird-title" data-early-bird-title>Early Bird rate</h4>
+          <p>Offer deadline <time datetime="2027-01-31">31 January 2027</time></p>
+          <strong class="early-bird-countdown" data-early-bird-countdown hidden></strong>
+          <span class="zh-note" lang="zh-Hant">1 月 31 日為早鳥優惠截止日；一般申請截止日見下方。</span>
+        </aside>
         <p class="cutoff-title">Application deadlines by session</p>
         <ul class="market-cutoffs" aria-label="The Farmers’ Market application cutoffs">
           <li><span>27–28 March market</span><time datetime="2027-03-20" data-application-cutoff>20 Mar 2027</time></li>
