@@ -94,7 +94,7 @@ def build(lang):
             f'<p>{value(weekend["description"], pending)}</p></li>'
         )
 
-    campaign = "2027-new-year-festival/"
+    campaign = "2027-new-year-festival/en/" if en else "2027-new-year-festival/"
     destinations = [
         (prefix + campaign + "#seasonal-retail", t("Seasonal retail", "節慶選物"),
          t("Cookie Lane, CNY Exclusive New Year Wardrobe and GAIGAI Select Store.",
