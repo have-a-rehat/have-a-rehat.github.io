@@ -540,6 +540,13 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   overflow-wrap: anywhere;
 }
 
+.site-menu-panel .site-menu-visit,
+.site-menu-panel .site-menu-vendor {
+  padding-inline: .5rem;
+  font-weight: 700;
+}
+.site-menu-panel .site-menu-visit { color: #254834; background: #dce8db; }
+.site-menu-panel .site-menu-vendor { color: #742d2a; background: #f2e0d8; }
 @media (min-width: 621px) {
   .site-menu-panel > div:first-child {
     grid-column: 1 / -1;
@@ -737,16 +744,18 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   padding-block: clamp(1.4rem, 3.5vw, 2.7rem) clamp(1.1rem, 2.6vw, 1.75rem);
 }
 .recruitment-page .recruit-intro h1 {
-  font-size: min(var(--heading-page), 3.9rem);
+  font-size: clamp(2.05rem, 4.9vw, 3.35rem);
   margin-bottom: .4rem;
 }
-.recruitment-page .recruit-summary {
-  max-width: 61ch;
-  font-size: var(--type-detail);
+.recruitment-page h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); }
+.recruitment-page .recruit-page-note {
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: .86rem;
   line-height: 1.5;
 }
-.recruitment-page .recruit-summary .zh-note { font-size: .82rem; }
-.recruitment-page .recruit-jump { margin-top: .4rem; font-size: .875rem; }
+.recruitment-page .recruit-page-note .zh-note { font-size: .8rem; margin-top: .24rem; }
+.recruitment-page .recruit-jump { margin-top: .3rem; font-size: .82rem; }
 .recruitment-page .recruit-jump a {
   display: inline-flex;
   align-items: center;
@@ -764,11 +773,6 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   border-inline-start: 0;
 }
 .recruit-overview .column-head { margin-bottom: .45rem; }
-.recruit-overview > section > p {
-  max-width: 66ch;
-  color: var(--muted);
-  font-size: var(--type-detail);
-}
 
 .recruit-overview .market-deadlines {
   display: grid;
@@ -838,3 +842,11 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 @media (max-width: 640px) {
   .recruit-overview .market-deadlines { grid-template-columns: 1fr; }
 }
+
+.ui-icon {
+  display: inline-block;
+  margin-inline-end: .32em;
+  font-size: .93em;
+  line-height: 1;
+}
+.visit-date .ui-icon { font-size: .72em; }

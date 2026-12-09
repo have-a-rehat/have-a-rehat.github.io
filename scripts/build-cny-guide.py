@@ -35,10 +35,13 @@ def build(lang):
     def site(path, label, css=""):
         return link(prefix + path, label, css)
 
-    def external(href, label, css=""):
+    def icon(symbol):
+        return f'<span class="ui-icon" aria-hidden="true">{symbol}</span>' if symbol else ""
+
+    def external(href, label, css="", symbol=""):
         attribute = f' class="{css}"' if css else ""
         return (f'<a{attribute} href="{escape(href, quote=True)}" target="_blank"'
-                f' rel="noopener noreferrer">{escape(label)}</a>')
+                f' rel="noopener noreferrer">{icon(symbol)}{escape(label)}</a>')
 
     def note(message):
         return f'<p class="pending-info">{escape(message)}</p>'
@@ -65,9 +68,15 @@ def build(lang):
             f'loading="lazy" decoding="async">{caption_html}</figure>'
         )
 
+    fact_icons = {
+        t("Market weekends", "市集日期"): "🗓️",
+        t("Planned venue", "規劃地點"): "📍",
+        t("Market hours", "市集營業時間"): "🕒",
+    }
+
     def facts(rows):
         return '<dl class="detail-facts">' + "".join(
-            f"<div><dt>{label}</dt><dd>{value(field, pending)}</dd></div>"
+            f"<div><dt>{icon(fact_icons.get(label))}{label}</dt><dd>{value(field, pending)}</dd></div>"
             for label, field in rows
         ) + "</dl>"
 
@@ -126,7 +135,7 @@ def build(lang):
         t("Apply for a weekend stall", "申請週末市集攤位") if application else
         t("Enquire about a weekend stall on Instagram", "透過 Instagram 洽詢週末市集攤位")
     )
-    market_application = external(application or instagram, apply_label, "recruit-action")
+    market_application = external(application or instagram, apply_label, "recruit-action", "📝" if application else "💬")
     other_recruitment = " · ".join(
         site(campaign + "#recruit-" + route["id"], route["name"][lang])
         for route in DATA["recruitment"] if route is not weekend_route
@@ -212,7 +221,7 @@ def build(lang):
   <div>
     <p class="eyebrow">{t("New Year, New Yang", "過年，就該這羊！")}</p>
     <h1>{t("CNY Market", "新春市集")}</h1>
-    <p class="hero-dates">{dates} · {venue}</p>
+    <p class="hero-dates">{icon("🗓️")}{dates} · {icon("📍")}{venue}</p>
     <div class="event-actions">
       {link("#programme", t("See the five weekends", "查看五個週末"), "campaign-link")}
       {link("#plan-your-visit", t("Plan a visit", "規劃到訪"), "event-recruit-link")}
