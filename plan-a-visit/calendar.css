@@ -141,3 +141,17 @@
   .visit-row { gap: .75rem; }
   .visit-month-nav button { padding-inline: .45rem; font-size: .8rem; }
 }
+
+.visit-title-prefix,
+.visit-theme-zh {
+  display: block;
+  font: 600 .82rem/1.4 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.visit-title-prefix { margin-bottom: .2rem; }
+.visit-theme-zh { margin-top: .25rem; }
+.visit-event h3 a:has(.visit-title-name),
+#visit-next-link:has(.visit-title-name) { text-decoration: none; }
+.visit-title-name { text-decoration: underline; text-underline-offset: .14em; }
+#visit-next-link .visit-theme-zh { font-weight: 400; }

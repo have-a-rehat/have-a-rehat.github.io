@@ -22,12 +22,16 @@ const monthTitle = document.getElementById("visit-month");
 const monthDays = document.getElementById("visit-month-days");
 const monthAgenda = document.getElementById("visit-month-agenda");
 const countdown = document.getElementById("visit-countdown");
-const events = Array.from(timeline.querySelectorAll(".visit-row"), row => ({
-  row,
-  start: Date.parse(row.dataset.start),
-  end: Date.parse(row.dataset.end),
-  title: row.querySelector("h3").textContent
-}));
+const events = Array.from(timeline.querySelectorAll(".visit-row"), row => {
+  const heading = row.querySelector("h3 a");
+  return {
+    row,
+    heading,
+    start: Date.parse(row.dataset.start),
+    end: Date.parse(row.dataset.end),
+    title: (heading.querySelector(".visit-title-name") || heading).textContent.trim()
+  };
+});
 
 function todayInMalaysia() {
   const parts = Object.fromEntries(marketDate.formatToParts().map(({ type, value }) => [type, value]));
@@ -60,7 +64,11 @@ function showView(view) {
 function eventLink(event, label) {
   const link = document.createElement("a");
   link.href = "#" + event.row.id;
-  link.textContent = label;
+  if (label === undefined) {
+    link.append(...event.heading.cloneNode(true).childNodes);
+  } else {
+    link.textContent = label;
+  }
   link.addEventListener("click", click => {
     if (click.defaultPrevented || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return;
     click.preventDefault();
@@ -124,7 +132,7 @@ function updateCountdown() {
   if (!event) return;
 
   const days = Math.max(0, (event.start - today) / dayInMilliseconds);
-  const link = eventLink(event, event.title);
+  const link = eventLink(event);
   link.id = "visit-next-link";
   document.getElementById("visit-next-link").replaceWith(link);
   document.getElementById("visit-next-label").textContent = days ? "Next market" : "Market dates";
