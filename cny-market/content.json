@@ -1,0 +1,138 @@
+{
+  "assets": {
+    "map": null
+  },
+  "weekends": [
+    {
+      "name": {
+        "en": "The Local Makers Market",
+        "zh": "本地創作者市集"
+      },
+      "dates": {
+        "en": "2–3 January 2027",
+        "zh": "2027 年 1 月 2–3 日"
+      },
+      "description": {
+        "en": "Independent designers, illustration, ceramics and local crafts.",
+        "zh": "獨立設計、插畫、陶藝與在地手作。"
+      }
+    },
+    {
+      "name": {
+        "en": "The New Year Gift Market",
+        "zh": "新年送禮市集"
+      },
+      "dates": {
+        "en": "9–10 January 2027",
+        "zh": "2027 年 1 月 9–10 日"
+      },
+      "description": {
+        "en": "Festive gift sets, artisanal products, personalised gifts and paper goods.",
+        "zh": "年節禮盒、手工製品、客製禮物與紙品。"
+      }
+    },
+    {
+      "name": {
+        "en": "The New Year Wardrobe",
+        "zh": "新年衣櫥市集"
+      },
+      "dates": {
+        "en": "16–17 January 2027",
+        "zh": "2027 年 1 月 16–17 日"
+      },
+      "description": {
+        "en": "Local fashion, modern oriental wear, jewellery and accessories.",
+        "zh": "在地服飾、現代東方風穿搭、珠寶與配件。"
+      }
+    },
+    {
+      "name": {
+        "en": "The Flower & Living Market",
+        "zh": "花藝與生活市集"
+      },
+      "dates": {
+        "en": "23–24 January 2027",
+        "zh": "2027 年 1 月 23–24 日"
+      },
+      "description": {
+        "en": "Festive flowers and plants, homeware, fragrance and décor.",
+        "zh": "年節花卉與植栽、家居用品、香氛與裝飾。"
+      }
+    },
+    {
+      "name": {
+        "en": "The New Year Food Market",
+        "zh": "新年美食市集"
+      },
+      "dates": {
+        "en": "30–31 January 2027",
+        "zh": "2027 年 1 月 30–31 日"
+      },
+      "description": {
+        "en": "Traditional delicacies, festive cookies, artisanal foods and reunion-table favourites.",
+        "zh": "傳統年節美食、新春曲奇、手工食品和團圓餐桌上的好味道。"
+      }
+    }
+  ],
+  "vendors": [],
+  "products": [],
+  "offers": [],
+  "instagram": "https://www.instagram.com/have_a._.rehat?bqrl=MW50ZWYwZHR3ajlvbw%3D%3D&utm_source=qr",
+  "recruitment": [
+    {
+      "id": "weekend-market",
+      "name": {
+        "en": "Weekend Market",
+        "zh": "週末市集"
+      },
+      "description": {
+        "en": "For independent brands and makers interested in a weekend stall. Share your preferred weekend, proposed range, photos, price range and stall setup needs.",
+        "zh": "歡迎想參與週末設攤的獨立品牌與創作者。請附上希望參與的週末、商品提案、照片、價格帶和攤位需求。"
+      },
+      "application": "https://docs.google.com/forms/d/e/1FAIpQLSd-VKtcfK2Q6bkzwrUG3QDQj1-x-Ua_wquJf2FmGfvDmT8iNg/viewform"
+    },
+    {
+      "id": "cookie-lane",
+      "name": {
+        "en": "CNY Exclusive Cookie Lane",
+        "zh": "CNY Exclusive Cookie Lane"
+      }
+    },
+    {
+      "id": "fashion-pop-up",
+      "name": {
+        "en": "CNY Exclusive New Year Wardrobe",
+        "zh": "CNY Exclusive New Year Wardrobe"
+      }
+    },
+    {
+      "id": "gaigai-select-store",
+      "name": {
+        "en": "GAIGAI Select Store",
+        "zh": "GAIGAI Select Store"
+      }
+    },
+    {
+      "id": "creative-collaborations",
+      "name": {
+        "en": "CNY Exclusive New Year Workshop",
+        "zh": "CNY Exclusive New Year Workshop"
+      }
+    }
+  ],
+  "market": {
+    "dates": {
+      "en": "Five weekends, 2–31 January 2027",
+      "zh": "2027 年 1 月 2–31 日，五個週末"
+    },
+    "venue": {
+      "en": "ViewPoint, Sunway Puteri Hills",
+      "zh": "Sunway Puteri Hills · ViewPoint"
+    },
+    "hours": null,
+    "admission": null,
+    "directions": null,
+    "parking": null,
+    "accessibility": null
+  }
+}

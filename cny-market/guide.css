@@ -1,0 +1,59 @@
+.cny-guide .event-hero {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: clamp(1rem, 4vw, 3.1rem);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.6rem);
+}
+
+.cny-guide .event-hero h1 {
+  font-size: clamp(2.3rem, 5.5vw, 5.2rem);
+  line-height: 1.04;
+  overflow-wrap: normal;
+}
+
+.cny-guide .event-hero .hero-dates {
+  margin-block: .9rem;
+  color: inherit;
+}
+
+.guide-art img { border: 1px solid var(--line); }
+.guide-art figcaption { margin-top: .45rem; color: var(--muted); font-size: .88rem; }
+
+.guide-jump {
+  display: flex;
+  gap: .45rem 1rem;
+  flex-wrap: wrap;
+}
+
+.guide-jump { padding-block: 1.1rem; font-size: .9rem; }
+.guide-jump a, .guide-routes a { text-underline-offset: .25em; }
+
+.guide-list { margin: 0; padding: 0; list-style: none; }
+
+.guide-list li {
+  border-top: 1px solid var(--line);
+  padding: .9rem 0;
+}
+
+.guide-list h3 {
+  margin-block: .25rem .4rem;
+  font-size: 1.1rem;
+}
+
+.guide-date { font-weight: 700; color: var(--red); font-size: .9rem; }
+
+.guide-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem 1.6rem;
+}
+
+.guide-routes { margin-top: 1rem; }
+
+@media (max-width: 760px) {
+  .cny-guide .event-hero { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .guide-list-grid { grid-template-columns: 1fr; }
+}
