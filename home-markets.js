@@ -5,7 +5,7 @@ const visitURL = new URL(upcoming.getAttribute("href"), location.href);
 const bar = document.getElementById("home-market-bar");
 const barLink = document.getElementById("home-market-bar-link");
 const seenKey = "have-a-rehat:market-countdown-seen";
-const wordmark = document.querySelector(".home-mast .wordmark");
+const wordmark = document.querySelector(".site-mast .wordmark");
 
 function isFirstView() {
   try {

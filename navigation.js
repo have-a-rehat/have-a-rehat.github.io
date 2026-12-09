@@ -54,18 +54,18 @@ function setContextualReturnLink() {
 
 setContextualReturnLink();
 
-const homeMenu = document.querySelector(".home-nav details");
+const navigationMenu = document.querySelector(".site-nav details");
 
-if (homeMenu) {
+if (navigationMenu) {
   document.addEventListener("click", event => {
-    if (homeMenu.open && (!homeMenu.contains(event.target) || event.target.closest("a"))) {
-      homeMenu.open = false;
+    if (navigationMenu.open && (!navigationMenu.contains(event.target) || event.target.closest("a"))) {
+      navigationMenu.open = false;
     }
   });
 
-  homeMenu.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || !homeMenu.open) return;
-    homeMenu.open = false;
-    homeMenu.querySelector("summary").focus();
+  navigationMenu.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !navigationMenu.open) return;
+    navigationMenu.open = false;
+    navigationMenu.querySelector("summary").focus();
   });
 }

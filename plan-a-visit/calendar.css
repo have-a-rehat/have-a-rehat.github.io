@@ -76,7 +76,6 @@
 .visit-date, .visit-event { display: grid; align-content: start; gap: .4rem; }
 .visit-date { font-size: .85rem; }
 .visit-date strong { font-size: clamp(1.15rem, 4vw, 2.1rem); line-height: 1; }
-.visit-event h3 { font-size: clamp(1.15rem, 3vw, 1.65rem); }
 .visit-event h3 a { text-underline-offset: .14em; }
 .market-series { color: var(--muted); }
 

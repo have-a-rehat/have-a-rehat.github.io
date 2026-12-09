@@ -14,6 +14,8 @@ def build(lang):
     prefix = "../../" if en else "../"
     local = "../" if en else ""
     locale = "en" if en else "zh-Hant"
+    navigation = (ROOT / "_includes" / f"site-navigation-{lang}.html").read_text(encoding="utf-8")
+    navigation = navigation.strip().replace("{{root}}", prefix)
 
     def t(english, chinese):
         return english if en else chinese
@@ -201,16 +203,7 @@ def build(lang):
 </head>
 <body class="cny-guide">
 <a class="skip" href="#content">{t("Skip to content", "跳到主要內容")}</a>
-<header class="frame mast">
-  {site("", "HAVE A REHAT", "wordmark")}
-  <nav aria-label="{t("Main navigation", "主導覽")}">
-    {site("#markets", t("Market", "市集"))}
-    {site("#curated-store", t("Curated Store", "策展選物"))}
-    {site("plan-a-visit/", t("Plan a visit", "規劃到訪"))}
-    {site("book-an-experience/", t("Book an experience", "預約體驗"))}
-    {site("recruitment/", t("Become a vendor", "品牌招募"))}
-  </nav>
-</header>
+{navigation}
 <main id="content" class="frame">
 <div class="guide-toolbar">
   {site(campaign + "#event-highlights", t("← Back to 2027 New Year Festival", "← 返回 2027 New Year Festival"), "crumb")}
