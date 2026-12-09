@@ -378,3 +378,11 @@
 @media (max-width: 560px) {
   .campaign-banners { grid-template-columns: 1fr; }
 }
+
+.directory .zh-note,
+.intent-strip span.zh-note {
+  font-size: max(.75rem, .82em);
+  font-weight: 400;
+}
+
+.market-card .zh-note { color: inherit; }
