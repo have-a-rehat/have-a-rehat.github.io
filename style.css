@@ -149,21 +149,6 @@
   margin-bottom: .7rem;
 }
 .recruit-overview > section { display: block; }
-.recruit-list a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto auto;
-  align-items: center;
-  gap: .16rem .7rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-.recruit-list a:last-child { border-bottom: 1px solid var(--line); }
-.recruit-list a:hover > span:first-child { text-decoration: underline; }
-.recruit-list a > span:first-child { font-weight: 700; grid-column: 1; grid-row: 1; }
-.recruit-list small { color: var(--muted); grid-column: 1; grid-row: 2; }
-.recruit-list .recruit-badge { grid-column: 2; grid-row: 1 / span 2; }
 .project-recruitment .section-head { align-items: center; }
 .project-recruitment .section-head h2 { font-size: clamp(1.8rem, 4.5vw, 3.6rem); }
 .recruitment-grid {
@@ -411,8 +396,9 @@
 .market-deadline { border-top: 1px solid var(--line); padding: 1rem 0; }
 .market-deadline-heading { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; }
 .market-deadline-heading h3 { font-size: 1.1rem; }
-.market-deadline-heading a { text-underline-offset: .2em; }
 .market-deadline > p { margin-top: .45rem; }
+.recruitment-actions { margin-top: .75rem; align-items: center; }
+.recruitment-actions [hidden] { display: none; }
 .cutoff-title { font-size: .86rem; font-weight: 700; }
 .market-cutoffs { margin: .65rem 0 0; list-style: none; padding: 0; }
 .market-cutoffs li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1rem; }
