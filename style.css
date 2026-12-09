@@ -891,6 +891,17 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
     forced-color-adjust: none;
   }
   .visit-date .ui-icon { font-size: .72em; }
+  .icon-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .fact-icon-label .ui-icon, .icon-only-link .ui-icon { margin-inline-end: 0; }
 }
 
 .detail-page .event-hero {
@@ -912,13 +923,13 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   line-height: 1.25;
 }
 .detail-page .hero-dates { font-size: var(--type-detail); }
-.detail-page .section { padding-block: clamp(1.3rem, 3.3vw, 2.45rem); }
-.detail-page .section-head { margin-bottom: .9rem; }
+.detail-page .section { padding-block: clamp(1rem, 2.45vw, 1.9rem); }
+.detail-page .section-head { margin-bottom: .65rem; }
 .detail-page .project-section {
   grid-template-columns: minmax(10.5rem, .35fr) minmax(0, 1fr);
   align-items: start;
-  column-gap: clamp(1.2rem, 4vw, 3.15rem);
-  row-gap: .55rem;
+  column-gap: clamp(1rem, 3.5vw, 2.5rem);
+  row-gap: .45rem;
 }
 .detail-page .project-section p,
 .detail-page .curated-section p,
@@ -926,9 +937,12 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   max-width: 68ch;
 }
 .detail-page .project-section .intro { font-size: clamp(1rem, 1.6vw, 1.1rem); }
+.detail-page .project-section > div > * + * { margin-top: .65rem; }
+.detail-page .project-section p,
+.detail-page .curated-section p { line-height: 1.52; }
 .detail-page .project-section h3 + p,
 .detail-page .project-recruitment h3 + p { margin-top: .35rem; }
-.detail-page .curated-section h2 { margin-bottom: .65rem; }
+.detail-page .curated-section h2 { margin-bottom: .5rem; }
 .detail-page .recruitment-grid { gap: .95rem 1.6rem; }
 .detail-page .recruit-contact { margin-top: 1rem; }
 @media (max-width: 740px) {
@@ -941,3 +955,156 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   min-height: 32px;
 }
 .footer .ui-icon { flex: none; }
+
+/* Directional links and standalone calls to action. */
+.site-mast nav a,
+.footer .row-links a,
+a.cta,
+a.campaign-link,
+a.event-recruit-link,
+a.curated-action,
+a.recruit-action,
+a.enquiry-action,
+.recruitment-page .recruit-jump a {
+  text-decoration: none;
+}
+a.cta::after,
+a.campaign-link::after,
+a.event-recruit-link::after,
+a.curated-action::after,
+a.recruit-action::after,
+a.enquiry-action::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: .42em;
+  height: .42em;
+  margin-inline: .4em .12em;
+  border-right: 1px solid currentColor;
+  border-top: 1px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: .1em;
+}
+a.recruit-action:hover,
+a.curated-action:hover,
+a.enquiry-action:hover { text-decoration: none; }
+a.cta:hover,
+a.campaign-link:hover,
+a.event-recruit-link:hover { color: var(--red); }
+.event-hero a.event-recruit-link:hover,
+.event-hero a.campaign-link:hover { color: inherit; opacity: .82; }
+
+a.enquiry-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .2rem;
+  padding: .42rem .75rem;
+  border: 1px solid currentColor;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+a.enquiry-action:hover { background: var(--green); color: var(--ink); opacity: 1; }
+
+.footer .icon-only-link {
+  min-width: 32px;
+  justify-content: center;
+}
+.footer .row-links a:hover { color: var(--red); }
+
+.detail-page .detail-facts,
+.detail-page .event-info dl {
+  display: grid;
+  grid-template-columns: fit-content(8rem) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  background: #faf7ef;
+}
+.detail-page .detail-facts > div,
+.detail-page .event-info dl > div {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(3.5rem, 24%) minmax(0, 1fr);
+  align-items: start;
+  gap: .25rem .65rem;
+  padding: .43rem .7rem;
+}
+@supports (grid-template-columns: subgrid) {
+  .detail-page .detail-facts > div,
+  .detail-page .event-info dl > div { grid-template-columns: subgrid; }
+}
+.detail-page .detail-facts > div:first-child,
+.detail-page .event-info dl > div:first-child { padding-top: .43rem; }
+.detail-page .detail-facts > div:last-child,
+.detail-page .event-info dl > div:last-child { border-bottom: 0; }
+.detail-page .detail-facts dt,
+.detail-page .event-info dt { min-width: 1.7rem; font-size: var(--type-detail); }
+.fact-status {
+  display: inline-block;
+  margin-inline-end: .45em;
+  padding: 0 .35em;
+  background: var(--green);
+  color: var(--muted);
+  font-size: .75em;
+  font-weight: 650;
+  white-space: nowrap;
+  vertical-align: .08em;
+}
+.visit-facts .fact-status { margin-inline-start: .28rem; }
+
+.detail-page .directory { column-gap: clamp(1rem, 3vw, 1.8rem); }
+.detail-page .directory > a,
+.detail-page .directory > details {
+  position: relative;
+  padding-block: .65rem;
+}
+.detail-page .directory > a,
+.detail-page .directory > details > summary { padding-inline-end: 1.15rem; }
+.detail-page .directory > a::after,
+.detail-page .directory > details > summary::after {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  inset-inline-end: .2rem;
+  width: .42rem;
+  height: .42rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.detail-page .directory > details[open] > summary::after {
+  content: "";
+  transform: rotate(135deg);
+}
+.detail-page .directory > :first-child { border-top: 0; padding-top: .2rem; }
+.detail-page .directory > a:first-child::after,
+.detail-page .directory > details:first-child > summary::after { top: .6rem; }
+.detail-page .directory a:hover span,
+.detail-page .directory summary:hover span { text-decoration: none; color: var(--red); }
+.detail-page .directory small { margin-top: .18rem; line-height: 1.45; }
+.detail-page .directory details p { margin-top: .35rem; }
+@media (min-width: 561px) {
+  .detail-page .directory > :nth-child(2) { border-top: 0; padding-top: .2rem; }
+  .detail-page .directory > a:nth-child(2)::after,
+  .detail-page .directory > details:nth-child(2) > summary::after { top: .6rem; }
+}
+
+.detail-page .directory details a,
+.detail-page .guide-jump a,
+.detail-page .guide-routes a,
+.detail-page p a:not([class]) {
+  text-decoration: none;
+  font-weight: 650;
+}
+.detail-page .guide-jump a::after,
+.detail-page .guide-routes a:not([class])::after,
+.detail-page p a:not([class])::after {
+  content: "";
+  display: inline-block;
+  width: .38em;
+  height: .38em;
+  margin-inline-start: .4em;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: .12em;
+}

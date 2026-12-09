@@ -41,8 +41,9 @@ def build(lang):
     def external(href, label, css="", symbol="", accessible=""):
         attribute = f' class="{css}"' if css else ""
         aria = f' aria-label="{escape(accessible, quote=True)}"' if accessible else ""
+        text = f'<span class="icon-label">{escape(label)}</span>' if css == "icon-only-link" else escape(label)
         return (f'<a{attribute}{aria} href="{escape(href, quote=True)}" target="_blank"'
-                f' rel="noopener noreferrer">{icon(symbol)}{escape(label)}</a>')
+                f' rel="noopener noreferrer">{icon(symbol)}{text}</a>')
 
     def note(message):
         return f'<p class="pending-info">{escape(message)}</p>'
@@ -76,10 +77,18 @@ def build(lang):
     }
 
     def facts(rows):
-        return '<dl class="detail-facts">' + "".join(
-            f"<div><dt>{icon(fact_icons.get(label))}{label}</dt><dd>{value(field, pending)}</dd></div>"
-            for label, field in rows
-        ) + "</dl>"
+        items = []
+        for label, field in rows:
+            symbol = fact_icons.get(label)
+            term = (
+                f'<dt class="fact-icon-label">{icon(symbol)}<span class="icon-label">{label}</span></dt>'
+                if symbol else f"<dt>{label}</dt>"
+            )
+            status = ""
+            if label == t("Planned venue", "規劃地點"):
+                status = f'<span class="fact-status">{t("Planned", "暫定")}</span> '
+            items.append(f"<div>{term}<dd>{status}{value(field, pending)}</dd></div>")
+        return '<dl class="detail-facts">' + "".join(items) + "</dl>"
 
     def listing(key, message):
         if not DATA[key]:
@@ -137,7 +146,7 @@ def build(lang):
         t("Enquire", "洽詢")
     )
     market_application = external(
-        application or instagram, apply_label, "recruit-action",
+        application or instagram, apply_label, "recruit-action" if application else "enquiry-action",
         "form" if application else "message",
         "" if application else t("Enquire on Instagram", "在 Instagram 洽詢")
     )
@@ -255,7 +264,7 @@ def build(lang):
   <div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div>
   <div class="row-links">
     {external("https://portaly.cc/havearehat", t("Portaly", "現有 Portaly"), symbol="globe")}
-    {external("https://portaly.cc/en/havearehat/pages/about", t("About", "關於我們"), symbol="info")}
+    {external("https://portaly.cc/en/havearehat/pages/about", t("About", "關於我們"), "icon-only-link", symbol="info")}
   </div>
 </footer>
 <script src="{prefix}navigation.js"></script>
