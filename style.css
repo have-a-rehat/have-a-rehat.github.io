@@ -333,3 +333,50 @@
   border-color: var(--ink);
   color: var(--paper);
 }
+
+.inline-en {
+  display: block;
+  font-size: .84em;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.35;
+  margin-top: .2em;
+}
+
+h2 .inline-en { font-size: .5em; }
+.home-columns .card-foot { align-items: flex-start; }
+.intent-strip strong .inline-en { color: inherit; }
+
+.campaign-banners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.campaign-banner {
+  display: block;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.campaign-banner:hover strong { text-decoration: underline; }
+
+.campaign-banner img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.campaign-caption {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem;
+}
+
+.campaign-caption strong { font-size: 1.2rem; }
+.programme-recruit-link { margin-top: 1rem; }
+
+@media (max-width: 560px) {
+  .campaign-banners { grid-template-columns: 1fr; }
+}

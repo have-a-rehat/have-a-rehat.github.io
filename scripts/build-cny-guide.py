@@ -109,6 +109,8 @@ def build(lang):
         ("new-years-eve-market/", "nye", "◐", "New Year’s Eve Market", t("New Year’s Eve market", "跨年市集")),
         ("sireh-market/", "sireh", "❋", "Sireh Market", "The Farmers’ Market"),
     ]:
+        if en:
+            path += "en/"
         more_cards.append(
             f'<a class="market-card {theme}" href="{prefix}{path}">'
             f'<div class="card-top"><span aria-hidden="true" class="mark">{mark}</span></div>'
