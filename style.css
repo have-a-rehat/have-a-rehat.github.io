@@ -530,18 +530,28 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   font-size: .82rem;
   font-weight: 650;
 }
-.programme-guidance p { max-width: 64ch; }
-.programme-guidance > p + p { margin-top: .45rem; }
-.programme-guidance > .cta { margin-top: .25rem; }
+.programme-guidance p { max-width: 60ch; }
+.programme-guidance > .cta { margin-top: .45rem; }
+.programme-guidance-intro { margin-top: .4rem; }
 .programme-theme-list {
-  display: grid;
-  gap: .45rem;
   list-style: none;
   margin: .65rem 0 0;
   padding: 0;
 }
-.programme-theme-list li { padding-block: .45rem; border-top: 1px solid var(--line); }
-.programme-slot-theme { font-weight: 650; color: var(--muted); }
+.programme-theme-list li { padding-block: .65rem; border-top: 1px solid var(--line); }
+.programme-theme-list h4 {
+  margin: 0 0 .25rem;
+  font: 700 .92rem/1.35 system-ui, sans-serif;
+}
+.programme-guidance-intro p,
+.programme-theme-list p { font-size: .92rem; line-height: 1.5; }
+.programme-guidance-intro p[lang="zh-Hant"],
+.programme-theme-list p[lang="zh-Hant"] {
+  margin-top: .28rem;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.65;
+}
 .programme-how { margin-top: .65rem; }
 @media (min-width: 600px) {
   .programme-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -984,7 +994,6 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
     mask: var(--icon-image) center / contain no-repeat;
     forced-color-adjust: none;
   }
-  .visit-date .ui-icon { font-size: .72em; }
   .icon-label {
     position: absolute;
     width: 1px;
@@ -1049,6 +1058,12 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   min-height: 32px;
 }
 .footer .ui-icon { flex: none; }
+.footer .footer-socials { gap: .1rem 1rem; }
+.footer .footer-socials a { gap: .3rem; min-height: 36px; }
+.footer .footer-socials .ui-icon { margin-inline-end: 0; }
+@media (max-width: 560px) {
+  .footer .footer-socials { display: grid; justify-items: start; }
+}
 
 /* Directional links and standalone calls to action. */
 .site-mast nav a,
@@ -1143,7 +1158,6 @@ a.enquiry-action:hover { background: var(--green); color: var(--ink); opacity: 1
   white-space: nowrap;
   vertical-align: .08em;
 }
-.visit-facts .fact-status { margin-inline-start: .28rem; }
 
 .detail-page .directory { column-gap: clamp(1rem, 3vw, 1.8rem); }
 .detail-page .directory > a,

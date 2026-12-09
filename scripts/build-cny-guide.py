@@ -17,6 +17,8 @@ def build(lang):
     navigation = (ROOT / "_includes" / f"site-navigation-{lang}.html").read_text(encoding="utf-8")
     navigation = navigation.strip().replace("{{root}}", prefix)
 
+    footer = (ROOT / "_includes" / "site-footer.html").read_text(encoding="utf-8").strip()
+
     def t(english, chinese):
         return english if en else chinese
 
@@ -260,13 +262,7 @@ def build(lang):
   <p class="guide-routes">{t("Other festival recruitment", "節慶其他招募")} · {other_recruitment}</p>
 </section>
 </main>
-<footer class="frame footer">
-  <div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div>
-  <div class="row-links">
-    {external("https://portaly.cc/havearehat", t("Portaly", "現有 Portaly"), symbol="globe")}
-    {external("https://portaly.cc/en/havearehat/pages/about", t("About", "關於我們"), "icon-only-link", symbol="info")}
-  </div>
-</footer>
+{footer}
 <script src="{prefix}navigation.js"></script>
 <script src="{local}guide.js"></script>
 </body>

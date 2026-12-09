@@ -10,6 +10,8 @@ const templates = Object.fromEntries(await Promise.all(
   ])
 ));
 
+const footer = (await readFile(path.join(root, "_includes", "site-footer.html"), "utf8")).trim();
+
 for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
   if (!entry.isFile() || entry.name !== "index.html") continue;
 
@@ -24,6 +26,6 @@ for (const entry of await readdir(root, { recursive: true, withFileTypes: true }
   const prefix = depth ? "../".repeat(depth) : "./";
   const language = /<html lang="zh/i.test(source) ? "zh" : "en";
   const header = templates[language].replaceAll("{{root}}", prefix);
-  const result = source.replace(mast, header);
+  const result = source.replace(mast, header).replace(/<footer class="frame footer"[^>]*>[\s\S]*?<\/footer>/, footer);
   if (result !== source) await writeFile(file, result);
 }
