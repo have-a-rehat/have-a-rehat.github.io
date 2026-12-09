@@ -872,6 +872,11 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 .ui-icon-form { --icon-image: url("images/icons/form.svg"); }
 .ui-icon-time { --icon-image: url("images/icons/time.svg"); }
 .ui-icon-date { --icon-image: url("images/icons/date.svg"); }
+.ui-icon-globe { --icon-image: url("images/icons/globe.svg"); }
+.ui-icon-info { --icon-image: url("images/icons/info.svg"); }
+.ui-icon-instagram { --icon-image: url("images/icons/instagram.svg"); }
+.ui-icon-threads { --icon-image: url("images/icons/threads.svg"); }
+.ui-icon-book { --icon-image: url("images/icons/book.svg"); }
 @supports ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
   .ui-icon {
     display: inline-block;
@@ -887,3 +892,52 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   }
   .visit-date .ui-icon { font-size: .72em; }
 }
+
+.detail-page .event-hero {
+  min-height: 0;
+  gap: clamp(.75rem, 2.6vw, 1.6rem);
+  padding: clamp(1.15rem, 4.6vw, 3.75rem);
+}
+.detail-page main h1 {
+  font-size: clamp(2rem, 5.1vw, 4.25rem);
+  line-height: 1.05;
+}
+.detail-page main h2 {
+  font-size: clamp(1.4rem, 2.55vw, 2.05rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+.detail-page main h3 {
+  font-size: clamp(1.15rem, 1.65vw, 1.4rem);
+  line-height: 1.25;
+}
+.detail-page .hero-dates { font-size: var(--type-detail); }
+.detail-page .section { padding-block: clamp(1.3rem, 3.3vw, 2.45rem); }
+.detail-page .section-head { margin-bottom: .9rem; }
+.detail-page .project-section {
+  grid-template-columns: minmax(10.5rem, .35fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(1.2rem, 4vw, 3.15rem);
+  row-gap: .55rem;
+}
+.detail-page .project-section p,
+.detail-page .curated-section p,
+.detail-page .project-recruitment p {
+  max-width: 68ch;
+}
+.detail-page .project-section .intro { font-size: clamp(1rem, 1.6vw, 1.1rem); }
+.detail-page .project-section h3 + p,
+.detail-page .project-recruitment h3 + p { margin-top: .35rem; }
+.detail-page .curated-section h2 { margin-bottom: .65rem; }
+.detail-page .recruitment-grid { gap: .95rem 1.6rem; }
+.detail-page .recruit-contact { margin-top: 1rem; }
+@media (max-width: 740px) {
+  .detail-page .project-section { grid-template-columns: 1fr; }
+}
+
+.footer .row-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+.footer .ui-icon { flex: none; }

@@ -38,9 +38,10 @@ def build(lang):
     def icon(symbol):
         return f'<span class="ui-icon ui-icon-{symbol}" aria-hidden="true"></span>' if symbol else ""
 
-    def external(href, label, css="", symbol=""):
+    def external(href, label, css="", symbol="", accessible=""):
         attribute = f' class="{css}"' if css else ""
-        return (f'<a{attribute} href="{escape(href, quote=True)}" target="_blank"'
+        aria = f' aria-label="{escape(accessible, quote=True)}"' if accessible else ""
+        return (f'<a{attribute}{aria} href="{escape(href, quote=True)}" target="_blank"'
                 f' rel="noopener noreferrer">{icon(symbol)}{escape(label)}</a>')
 
     def note(message):
@@ -133,9 +134,13 @@ def build(lang):
     application = weekend_route["application"]
     apply_label = (
         t("Apply for a weekend stall", "申請週末市集攤位") if application else
-        t("Enquire about a weekend stall on Instagram", "透過 Instagram 洽詢週末市集攤位")
+        t("Enquire", "洽詢")
     )
-    market_application = external(application or instagram, apply_label, "recruit-action", "form" if application else "message")
+    market_application = external(
+        application or instagram, apply_label, "recruit-action",
+        "form" if application else "message",
+        "" if application else t("Enquire on Instagram", "在 Instagram 洽詢")
+    )
     other_recruitment = " · ".join(
         site(campaign + "#recruit-" + route["id"], route["name"][lang])
         for route in DATA["recruitment"] if route is not weekend_route
@@ -210,7 +215,7 @@ def build(lang):
   <link rel="stylesheet" href="{prefix}style.css">
   <link rel="stylesheet" href="{local}guide.css">
 </head>
-<body class="cny-guide">
+<body class="cny-guide detail-page">
 <a class="skip" href="#content">{t("Skip to content", "跳到主要內容")}</a>
 {navigation}
 <main id="content" class="frame">
@@ -249,8 +254,8 @@ def build(lang):
 <footer class="frame footer">
   <div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div>
   <div class="row-links">
-    {external("https://portaly.cc/havearehat", t("Portaly", "現有 Portaly"))}
-    {external("https://portaly.cc/en/havearehat/pages/about", t("About", "關於我們"))}
+    {external("https://portaly.cc/havearehat", t("Portaly", "現有 Portaly"), symbol="globe")}
+    {external("https://portaly.cc/en/havearehat/pages/about", t("About", "關於我們"), symbol="info")}
   </div>
 </footer>
 <script src="{prefix}navigation.js"></script>
