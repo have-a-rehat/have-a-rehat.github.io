@@ -213,7 +213,7 @@ def build(lang):
 </header>
 <main id="content" class="frame">
 <div class="guide-toolbar">
-  {site("#markets", t("← Back to HAVE A REHAT · Market", "← 返回 HAVE A REHAT · 市集"), "crumb")}
+  {site(campaign + "#event-highlights", t("← Back to 2027 New Year Festival", "← 返回 2027 New Year Festival"), "crumb")}
   <nav class="guide-language" aria-label="{t("Language", "語言")}">{switch}</nav>
 </div>
 <section class="event-hero cny" id="hero-banner">
