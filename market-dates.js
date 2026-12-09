@@ -30,5 +30,7 @@ export function readMarketEvents(container) {
 }
 
 export function dateRange(event) {
-  return longDate.formatRange(event.start, event.end);
+  if (event.start === event.end) return longDate.format(event.start);
+  if (typeof longDate.formatRange === "function") return longDate.formatRange(event.start, event.end);
+  return `${longDate.format(event.start)} – ${longDate.format(event.end)}`;
 }

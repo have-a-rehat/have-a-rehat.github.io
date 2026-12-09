@@ -14,6 +14,10 @@ def build(lang):
     prefix = "../../" if en else "../"
     local = "../" if en else ""
     locale = "en" if en else "zh-Hant"
+    navigation = (ROOT / "_includes" / f"site-navigation-{lang}.html").read_text(encoding="utf-8")
+    navigation = navigation.strip().replace("{{root}}", prefix)
+
+    footer = (ROOT / "_includes" / "site-footer.html").read_text(encoding="utf-8").strip()
 
     def t(english, chinese):
         return english if en else chinese
@@ -33,10 +37,15 @@ def build(lang):
     def site(path, label, css=""):
         return link(prefix + path, label, css)
 
-    def external(href, label, css=""):
+    def icon(symbol):
+        return f'<span class="ui-icon ui-icon-{symbol}" aria-hidden="true"></span>' if symbol else ""
+
+    def external(href, label, css="", symbol="", accessible=""):
         attribute = f' class="{css}"' if css else ""
-        return (f'<a{attribute} href="{escape(href, quote=True)}" target="_blank"'
-                f' rel="noopener noreferrer">{escape(label)}</a>')
+        aria = f' aria-label="{escape(accessible, quote=True)}"' if accessible else ""
+        text = f'<span class="icon-label">{escape(label)}</span>' if css == "icon-only-link" else escape(label)
+        return (f'<a{attribute}{aria} href="{escape(href, quote=True)}" target="_blank"'
+                f' rel="noopener noreferrer">{icon(symbol)}{text}</a>')
 
     def note(message):
         return f'<p class="pending-info">{escape(message)}</p>'
@@ -63,11 +72,25 @@ def build(lang):
             f'loading="lazy" decoding="async">{caption_html}</figure>'
         )
 
+    fact_icons = {
+        t("Market weekends", "市集日期"): "date",
+        t("Planned venue", "規劃地點"): "location",
+        t("Market hours", "市集營業時間"): "time",
+    }
+
     def facts(rows):
-        return '<dl class="detail-facts">' + "".join(
-            f"<div><dt>{label}</dt><dd>{value(field, pending)}</dd></div>"
-            for label, field in rows
-        ) + "</dl>"
+        items = []
+        for label, field in rows:
+            symbol = fact_icons.get(label)
+            term = (
+                f'<dt class="fact-icon-label">{icon(symbol)}<span class="icon-label">{label}</span></dt>'
+                if symbol else f"<dt>{label}</dt>"
+            )
+            status = ""
+            if label == t("Planned venue", "規劃地點"):
+                status = f'<span class="fact-status">{t("Planned", "暫定")}</span> '
+            items.append(f"<div>{term}<dd>{status}{value(field, pending)}</dd></div>")
+        return '<dl class="detail-facts">' + "".join(items) + "</dl>"
 
     def listing(key, message):
         if not DATA[key]:
@@ -121,10 +144,14 @@ def build(lang):
     weekend_route = next(route for route in DATA["recruitment"] if route["id"] == "weekend-market")
     application = weekend_route["application"]
     apply_label = (
-        t("Apply for a weekend stall", "申請週末市集攤位") if application else
-        t("Enquire about a weekend stall on Instagram", "透過 Instagram 洽詢週末市集攤位")
+        t("Apply now", "立即申請") if application else
+        t("Enquire", "洽詢")
     )
-    market_application = external(application or instagram, apply_label, "recruit-action")
+    market_application = external(
+        application or instagram, apply_label, "recruit-action" if application else "enquiry-action",
+        "form" if application else "message",
+        "" if application else t("Enquire on Instagram", "在 Instagram 洽詢")
+    )
     other_recruitment = " · ".join(
         site(campaign + "#recruit-" + route["id"], route["name"][lang])
         for route in DATA["recruitment"] if route is not weekend_route
@@ -199,28 +226,18 @@ def build(lang):
   <link rel="stylesheet" href="{prefix}style.css">
   <link rel="stylesheet" href="{local}guide.css">
 </head>
-<body class="cny-guide">
+<body class="cny-guide detail-page">
 <a class="skip" href="#content">{t("Skip to content", "跳到主要內容")}</a>
-<header class="frame mast">
-  {site("", "HAVE A REHAT", "wordmark")}
-  <nav aria-label="{t("Main navigation", "主導覽")}">
-    {site("#markets", t("Market", "市集"))}
-    {site("#curated-store", t("Curated Store", "策展選物"))}
-    {site("plan-a-visit/", t("Plan a visit", "規劃到訪"))}
-    {site("book-an-experience/", t("Book an experience", "預約體驗"))}
-    {site("recruitment/", t("Become a vendor", "品牌招募"))}
-  </nav>
-</header>
+{navigation}
 <main id="content" class="frame">
 <div class="guide-toolbar">
-  {site(campaign + "#event-highlights", t("← Back to 2027 New Year Festival", "← 返回 2027 New Year Festival"), "crumb")}
   <nav class="guide-language" aria-label="{t("Language", "語言")}">{switch}</nav>
 </div>
 <section class="event-hero cny" id="hero-banner">
   <div>
     <p class="eyebrow">{t("New Year, New Yang", "過年，就該這羊！")}</p>
     <h1>{t("CNY Market", "新春市集")}</h1>
-    <p class="hero-dates">{dates} · {venue}</p>
+    <p class="hero-dates">{icon("date")}{dates} · {icon("location")}{venue}</p>
     <div class="event-actions">
       {link("#programme", t("See the five weekends", "查看五個週末"), "campaign-link")}
       {link("#plan-your-visit", t("Plan a visit", "規劃到訪"), "event-recruit-link")}
@@ -245,13 +262,7 @@ def build(lang):
   <p class="guide-routes">{t("Other festival recruitment", "節慶其他招募")} · {other_recruitment}</p>
 </section>
 </main>
-<footer class="frame footer">
-  <div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div>
-  <div class="row-links">
-    {external("https://portaly.cc/havearehat", t("Portaly", "現有 Portaly"))}
-    {external("https://portaly.cc/en/havearehat/pages/about", t("About", "關於我們"))}
-  </div>
-</footer>
+{footer}
 <script src="{prefix}navigation.js"></script>
 <script src="{local}guide.js"></script>
 </body>

@@ -3,10 +3,67 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home | HAVE A REHAT</title>
 <link rel="stylesheet" href="style.css"></head>
-<body>
+<body class="home-page">
 <a class="skip" href="#content">Skip to content</a>
-<header class="frame mast"><a class="wordmark" href="./">HAVE A REHAT</a>
-<nav aria-label="Main navigation"><a href="./#markets">Market</a><a href="./#curated-store">Curated Store</a><a href="#programme-collaboration">Programme Collaboration</a><a href="plan-a-visit/">Plan a visit</a><a href="book-an-experience/">Book an experience</a><a href="recruitment/">Become a vendor</a></nav></header>
+<aside class="home-market-bar" id="home-market-bar" aria-label="Market countdown" hidden>
+  <div class="frame home-market-bar-inner">
+    <a class="home-market-bar-link" id="home-market-bar-link" href="plan-a-visit/">
+      <span class="home-market-bar-event">
+        <span class="home-market-bar-label" id="home-market-bar-label">Next market</span>
+        <strong id="home-market-bar-name"></strong>
+        <span><span class="ui-icon ui-icon-date" aria-hidden="true"></span><span id="home-market-bar-date"></span></span>
+      </span>
+      <strong class="home-market-bar-days" id="home-market-bar-days"></strong>
+    </a>
+    <button type="button" id="home-market-bar-close" aria-label="Dismiss market countdown">×</button>
+  </div>
+</aside>
+<header class="frame mast site-mast" data-site-header>
+  <a class="wordmark" href="./">HAVE A REHAT</a>
+  <nav class="site-desktop-nav" aria-label="Main navigation">
+    <a class="site-menu-visit" href="./plan-a-visit/">Plan a visit</a>
+    <a href="./book-an-experience/">Book an experience</a>
+    <a class="site-menu-vendor" href="./recruitment/">Become a vendor</a>
+    <a href="./#programme-collaboration">Programme Collaboration</a>
+    <a href="./#markets">Market</a>
+    <a href="./#curated-store">Curated Store</a>
+  </nav>
+  <nav class="site-nav" aria-label="Main navigation">
+    <details>
+      <summary aria-label="Menu"><span class="site-menu-icon" aria-hidden="true"></span></summary>
+      <div class="site-menu-panel">
+        <div>
+          <p class="site-menu-heading">Visit and participate</p>
+          <ul>
+            <li><a href="./#programme-collaboration">Programme Collaboration</a></li>
+            <li><a class="site-menu-visit" href="./plan-a-visit/">Plan a visit</a></li>
+            <li><a href="./book-an-experience/">Book an experience</a></li>
+            <li><a class="site-menu-vendor" href="./recruitment/">Become a vendor</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-menu-heading">Market</p>
+          <ul>
+            <li><a href="./#markets">All markets</a></li>
+            <li><a href="./xmas-market/en/">Xmas Market</a></li>
+            <li><a href="./new-years-eve-market/en/">New Year’s Eve Market</a></li>
+            <li><a href="./cny-market/en/">CNY Market</a></li>
+            <li><a href="./sireh-market/en/">The Farmers’ Market</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-menu-heading">Curated Store</p>
+          <ul>
+            <li><a href="./#curated-store">All Curated Store projects</a></li>
+            <li><a href="./gaigai/en/">GAIGAI Select Store</a></li>
+            <li><a href="./cny-exclusive-cookie-lane/en/">CNY Exclusive Cookie Lane</a></li>
+            <li><a href="./new-year-wardrobe/en/">CNY Exclusive New Year Wardrobe</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </nav>
+</header>
 <main id="content" class="frame">
 <section class="home-hero" aria-labelledby="home-title">
   <h1 id="home-title">HAVE A REHAT</h1>
@@ -16,13 +73,13 @@
   </div>
 </section>
 <nav class="intent-strip" aria-label="Quick links">
-  <a href="plan-a-visit/"><strong>Plan a visit</strong><span>Dates, locations and admission<span class="zh-note" lang="zh-Hant">查日期、地點與入場資訊</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a><a href="book-an-experience/"><strong>Book an experience</strong><span>Find workshops, talks and community events<span class="zh-note" lang="zh-Hant">找工作坊、分享會與社群活動</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a><a href="recruitment/"><strong>Become a vendor</strong><span>Market stalls, consignment and brand partnerships<span class="zh-note" lang="zh-Hant">找市集攤位、寄賣與品牌合作</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a>
+  <a href="plan-a-visit/"><strong>Plan a visit</strong><span class="intent-description">Dates, locations and admission<span class="zh-note" lang="zh-Hant">查日期、地點與入場資訊</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a><a href="book-an-experience/"><strong>Book an experience</strong><span class="intent-description">Find workshops, talks and community events<span class="zh-note" lang="zh-Hant">找工作坊、分享會與社群活動</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a><a href="recruitment/"><strong>Become a vendor</strong><span class="intent-description">Market stalls, consignment and brand partnerships<span class="zh-note" lang="zh-Hant">找市集攤位、寄賣與品牌合作</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a>
 </nav>
 <a class="home-next-market" id="home-next-market" href="plan-a-visit/" hidden>
   <span class="home-next-detail">
     <span class="home-next-label" id="home-next-market-label">Next market</span>
     <strong id="home-next-market-name"></strong>
-    <span id="home-next-market-date"></span>
+    <span><span class="ui-icon ui-icon-date" aria-hidden="true"></span><span id="home-next-market-date"></span></span>
   </span>
   <span class="home-next-days" id="home-next-market-days"></span>
 </a>
@@ -33,14 +90,14 @@
       <p>Explore our four markets, their programmes and related events.<span class="zh-note" lang="zh-Hant">不趕市集。留點時間逛逛攤位，也聽聽做東西的人說故事。</span></p>
     </header>
     <div class="market-grid"><a class="market-card xmas" href="xmas-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">✳</span><span class="recruit-badge">Recruiting</span></div><div><strong>Xmas Market</strong>
-<span class="card-foot"><span>Meet up with friends this Christmas.<span class="zh-note" lang="zh-Hant">聖誕見一面，順路挑份禮物。</span></span><span aria-hidden="true">↗</span></span></div></a><a class="market-card nye" href="new-years-eve-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">◐</span><span class="recruit-badge">Recruiting</span></div><div><strong>New Year's Eve Market</strong>
-<span class="card-foot"><span>One last get-together before the new year.<span class="zh-note" lang="zh-Hant">今年的最後一晚，約在市集見。</span></span><span aria-hidden="true">↗</span></span></div></a><a class="market-card cny" href="cny-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">✺</span><span class="recruit-badge">Recruiting</span></div><div><strong>CNY Market</strong>
-<span class="card-foot"><span>2027 New Year Festival<span class="zh-note" lang="zh-Hant">年禮、新衣、團圓菜，慢慢備過年。</span></span><span aria-hidden="true">↗</span></span></div></a><a class="market-card sireh" href="sireh-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">❋</span><span class="recruit-badge">Recruiting</span></div><div><strong>The Farmers’ Market</strong>
-<span class="card-foot"><span>A Little Closer to Nature<span class="zh-note" lang="zh-Hant">到樹下走走，認識在地的人和味道。</span></span><span aria-hidden="true">↗</span></span></div></a></div>
+<div class="card-top"><span aria-hidden="true" class="mark">✳</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>Xmas Market</strong><p class="home-card-description">Meet up with friends this Christmas.<span class="zh-note" lang="zh-Hant">聖誕見一面，順路挑份禮物。</span></p></div></a><a class="market-card nye" href="new-years-eve-market/">
+<div class="card-top"><span aria-hidden="true" class="mark">◐</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>New Year's Eve Market</strong><p class="home-card-description">One last get-together before the new year.<span class="zh-note" lang="zh-Hant">今年的最後一晚，約在市集見。</span></p></div></a><a class="market-card cny" href="cny-market/">
+<div class="card-top"><span aria-hidden="true" class="mark">✺</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>CNY Market</strong><p class="home-card-description">2027 New Year Festival<span class="zh-note" lang="zh-Hant">年禮、新衣、團圓菜，慢慢備過年。</span></p></div></a><a class="market-card sireh" href="sireh-market/">
+<div class="card-top"><span aria-hidden="true" class="mark">❋</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>The Farmers’ Market</strong><p class="home-card-description">A Little Closer to Nature<span class="zh-note" lang="zh-Hant">到樹下走走，認識在地的人和味道。</span></p></div></a></div>
   </section>
   <section id="curated-store" aria-labelledby="store-title">
     <header class="column-head">
@@ -48,12 +105,12 @@
       <p>Lil 7 brings independent brands together through consignment and co-creates workshops and events with makers and brands.<span class="zh-note" lang="zh-Hant">我們把貨架留給有自己想法的品牌，讓用心做的東西走進日常。</span></p>
     </header>
     <div class="market-grid"><a class="market-card sireh" href="gaigai/" id="gaigai">
-<div class="card-top"><span aria-hidden="true" class="mark">◈</span><span class="recruit-badge">Recruiting</span></div><div><strong>GAIGAI Select Store</strong>
-<span class="card-foot"><span>Sunway Puteri Hills<span class="zh-note" lang="zh-Hant">好好做出來的東西，值得在日常裡用。</span></span><span aria-hidden="true">↗</span></span></div></a><a class="market-card cny" href="cny-exclusive-cookie-lane/" id="cny-exclusive-cookie-lane">
-<div class="card-top"><span aria-hidden="true" class="mark">✺</span><span class="recruit-badge">Recruiting</span></div><div><strong>CNY Exclusive Cookie Lane</strong>
-<span class="card-foot"><span>New Year cookies and baked goods<span class="zh-note" lang="zh-Hant">帶一盒喜歡的曲奇，去拜個年。</span></span><span aria-hidden="true">↗</span></span></div></a><a class="market-card nye" href="new-year-wardrobe/" id="new-year-wardrobe">
-<div class="card-top"><span aria-hidden="true" class="mark">◈</span><span class="recruit-badge">Recruiting</span></div><div><strong>CNY Exclusive New Year Wardrobe</strong>
-<span class="card-foot"><span>Malaysian clothing brands<span class="zh-note" lang="zh-Hant">過年的新衣，從本地設計裡挑。</span></span><span aria-hidden="true">↗</span></span></div></a></div>
+<div class="card-top"><span aria-hidden="true" class="mark">◈</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>GAIGAI Select Store</strong><p class="home-card-description">Sunway Puteri Hills<span class="zh-note" lang="zh-Hant">好好做出來的東西，值得在日常裡用。</span></p></div></a><a class="market-card cny" href="cny-exclusive-cookie-lane/" id="cny-exclusive-cookie-lane">
+<div class="card-top"><span aria-hidden="true" class="mark">✺</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>CNY Exclusive Cookie Lane</strong><p class="home-card-description">New Year cookies and baked goods<span class="zh-note" lang="zh-Hant">帶一盒喜歡的曲奇，去拜個年。</span></p></div></a><a class="market-card nye" href="new-year-wardrobe/" id="new-year-wardrobe">
+<div class="card-top"><span aria-hidden="true" class="mark">◈</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>CNY Exclusive New Year Wardrobe</strong><p class="home-card-description">Malaysian clothing brands<span class="zh-note" lang="zh-Hant">過年的新衣，從本地設計裡挑。</span></p></div></a></div>
   </section>
 </div>
 <section class="section campaign-directory" id="featured-campaigns" aria-labelledby="campaign-directory-title">
@@ -69,50 +126,110 @@
     </a>
   </div>
 </section>
-<section class="section" id="programme-collaboration" aria-labelledby="programme-collaboration-title">
-  <div class="section-head"><h2 id="programme-collaboration-title">Programme Collaboration</h2>
+<section class="section home-compact-section" id="programme-collaboration" aria-labelledby="programme-collaboration-title">
+  <header class="home-section-heading">
+    <h2 id="programme-collaboration-title">Programme Collaboration</h2>
     <p>We co-create group workshops, talks and events with brands, makers, facilitators and communities.<span class="zh-note" lang="zh-Hant">讓會做的人遇上想學的人，把一個好點子做成大家能參與的活動。</span></p>
+  </header>
+
+  <div class="home-programme-options">
+    <a class="home-feature-link" id="new-year-workshop" href="recruitment/#cny-programme-slots">
+      <h3>CNY Festival Programme</h3>
+      <p>Pitch a festive workshop, exhibition or community activity<span class="zh-note" lang="zh-Hant">歡迎提案新春工作坊、展覽及社群活動。</span></p>
+      <span class="home-feature-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="home-feature-link" href="recruitment/#farmers-programme-slots">
+      <h3>The Farmers’ Table</h3>
+      <p>Propose a tasting, demonstration, talk or workshop<span class="zh-note" lang="zh-Hant">歡迎提案品嚐體驗、現場示範、分享會或工作坊。</span></p>
+      <span class="home-feature-arrow" aria-hidden="true">↗</span>
+    </a>
   </div>
-  <div class="directory">
-    <a id="new-year-workshop" href="recruitment/#cny-programme-slots"><span>CNY Festival Programme</span><small>Pitch a festive workshop, exhibition or community activity<span class="zh-note" lang="zh-Hant">歡迎提案新春工作坊、展覽及社群活動。</span></small></a>
-    <a href="recruitment/#farmers-programme-slots"><span>The Farmers’ Table</span><small>Propose a tasting, demonstration, talk or workshop<span class="zh-note" lang="zh-Hant">歡迎提案品嚐體驗、現場示範、分享會或工作坊。</span></small></a>
-  </div>
-  <div class="programme-recruit-link">
-    <p>Have a workshop, talk or community event in mind? Tell us what you’d like to make together.<span class="zh-note" lang="zh-Hant">有想一起辦的工作坊、分享會或社群活動？傳訊息聊聊你的想法。</span></p>
-    <div class="row-links">
-      <a class="cta" href="https://ig.me/m/have_a._.rehat" target="_blank" rel="noopener noreferrer">Message us on Instagram</a>
-      <a class="cta" href="recruitment/#programme-collaborations">Explore programme opportunities</a>
+
+  <aside class="action-callout programme-contact" aria-labelledby="programme-contact-title">
+    <div>
+      <h3 id="programme-contact-title">Have a workshop, talk or community event in mind?</h3>
+      <p>Tell us what you’d like to make together.<span class="zh-note" lang="zh-Hant">有想一起辦的工作坊、分享會或社群活動？傳訊息聊聊你的想法。</span></p>
     </div>
-  </div>
-</section>
-<section class="section" id="directory">
-  <div class="section-head"><h2>Curated Directory</h2><p>Browse the categories and visit GAIGAI at Sunway Puteri Hills.<span class="zh-note" lang="zh-Hant">從原創選物到手作與展覽，資訊確認後會在這裡更新。</span></p></div>
-  <div class="directory">
-    <div class="directory-item" id="vendor-directory"><h3>Vendor Directory</h3><small>Vendor lists to be announced<span class="zh-note" lang="zh-Hant">參與品牌與攤主名單待公布。</span></small></div>
-    <div class="directory-item" id="cookie-lane"><h3>Cookie Lane</h3><small>Festive cookies and gift boxes<span class="zh-note" lang="zh-Hant">新春曲奇與禮盒，品牌及販售資訊待公布。</span></small></div>
-    <div class="directory-item" id="fashion"><h3>Fashion</h3><small>Independent Malaysian fashion<span class="zh-note" lang="zh-Hant">本地獨立服飾與新年穿搭，選品資訊待公布。</span></small></div>
-    <a id="select-store" href="gaigai/"><span>GAIGAI Select Store</span><small>Lil 7 at Sunway Puteri Hills<span class="zh-note" lang="zh-Hant">到 Sunway Puteri Hills 認識 Lil 7 的原創選物據點。</span></small></a>
-    <div class="directory-item" id="exhibition"><h3>Exhibition</h3><small>Exhibitions to be announced<span class="zh-note" lang="zh-Hant">展覽主題與展期待公布。</span></small></div>
-    <div class="directory-item" id="group-workshop"><h3>Group Workshop</h3><small>Sessions to be announced<span class="zh-note" lang="zh-Hant">團體工作坊場次待公布。</span></small></div>
-    <div class="directory-item" id="community"><h3>Community</h3><small>Gatherings to be announced<span class="zh-note" lang="zh-Hant">社群聚會資訊待公布。</span></small></div>
-  </div>
-</section>
-<section class="section" id="participate"><div class="partner">
-  <div><h2>Get involved</h2><p>Apply for a market stall or consignment, or pitch a programme of your own.<span class="zh-note" lang="zh-Hant">帶作品來擺攤、申請寄賣，或提一個想和我們一起做的節目。</span></p></div>
-  <div>
-    <div class="cta-panel" id="vendor"><h3>Vendor &amp; consignment applications</h3>
-      <p><a class="cta" href="recruitment/#markets">Market applications</a></p>
-      <p><a class="cta" href="recruitment/#curated-store">Curated Store applications</a></p>
+    <div class="home-action-links">
+      <a class="recruit-action" href="recruitment/#programme-collaborations">Explore programme opportunities</a>
+      <a class="enquiry-action cta" href="https://ig.me/m/have_a._.rehat" target="_blank" rel="noopener noreferrer" aria-label="Enquire on Instagram"><span class="ui-icon ui-icon-message" aria-hidden="true"></span>Enquire</a>
     </div>
-    <div class="cta-panel" id="collaboration"><h3>Programme Collaboration</h3>
-      <p><a class="cta" href="recruitment/#programme-collaborations">Programme dates and application forms</a></p>
+  </aside>
+</section>
+
+<section class="section home-compact-section" id="directory" aria-labelledby="home-directory-title">
+  <header class="home-section-heading">
+    <h2 id="home-directory-title">Curated Directory</h2>
+    <p>Browse the categories and visit GAIGAI at Sunway Puteri Hills.<span class="zh-note" lang="zh-Hant">從原創選物到手作與展覽，資訊確認後會在這裡更新。</span></p>
+  </header>
+
+  <a class="home-feature-link home-directory-feature" id="select-store" href="gaigai/">
+    <h3>GAIGAI Select Store</h3>
+    <p>Lil 7 at Sunway Puteri Hills<span class="zh-note" lang="zh-Hant">到 Sunway Puteri Hills 認識 Lil 7 的原創選物據點。</span></p>
+    <span class="home-feature-arrow" aria-hidden="true">↗</span>
+  </a>
+
+  <ul class="home-directory-list" role="list">
+    <li id="vendor-directory">
+      <h3>Vendor Directory</h3>
+      <p>Vendor lists to be announced<span class="zh-note" lang="zh-Hant">參與品牌與攤主名單待公布。</span></p>
+    </li>
+    <li id="cookie-lane">
+      <h3>Cookie Lane</h3>
+      <p>Festive cookies and gift boxes<span class="zh-note" lang="zh-Hant">新春曲奇與禮盒，品牌及販售資訊待公布。</span></p>
+    </li>
+    <li id="fashion">
+      <h3>Fashion</h3>
+      <p>Independent Malaysian fashion<span class="zh-note" lang="zh-Hant">本地獨立服飾與新年穿搭，選品資訊待公布。</span></p>
+    </li>
+    <li id="exhibition">
+      <h3>Exhibition</h3>
+      <p>Exhibitions to be announced<span class="zh-note" lang="zh-Hant">展覽主題與展期待公布。</span></p>
+    </li>
+    <li id="group-workshop">
+      <h3>Group Workshop</h3>
+      <p>Sessions to be announced<span class="zh-note" lang="zh-Hant">團體工作坊場次待公布。</span></p>
+    </li>
+    <li id="community">
+      <h3>Community</h3>
+      <p>Gatherings to be announced<span class="zh-note" lang="zh-Hant">社群聚會資訊待公布。</span></p>
+    </li>
+  </ul>
+</section>
+
+<section class="section home-compact-section" id="participate" aria-labelledby="home-participate-title">
+  <header class="home-section-heading">
+    <h2 id="home-participate-title">Get involved</h2>
+    <p>Apply for a market stall or consignment, or pitch a programme of your own.<span class="zh-note" lang="zh-Hant">帶作品來擺攤、申請寄賣，或提一個想和我們一起做的節目。</span></p>
+  </header>
+
+  <div class="home-participate-options">
+    <section class="home-participate-option" id="vendor" aria-labelledby="home-vendor-title">
+      <h3 id="home-vendor-title">Vendor &amp; consignment applications</h3>
+      <div class="home-action-links">
+        <a class="cta" href="recruitment/#markets">Market applications</a>
+        <a class="cta" href="recruitment/#curated-store">Curated Store applications</a>
+      </div>
+    </section>
+    <section class="home-participate-option" id="collaboration" aria-labelledby="home-collaboration-title">
+      <h3 id="home-collaboration-title">Programme Collaboration</h3>
+      <div class="home-action-links">
+        <a class="cta" href="recruitment/#programme-collaborations">Programme dates and application forms</a>
+        <a class="enquiry-action cta" href="https://www.instagram.com/have_a._.rehat?bqrl=MW50ZWYwZHR3ajlvbw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Enquire on Instagram"><span class="ui-icon ui-icon-message" aria-hidden="true"></span>Enquire</a>
+      </div>
       <p>For venue and brand partnerships, tell us what you have in mind.<span class="zh-note" lang="zh-Hant">場地或品牌合作，歡迎傳訊息聊聊你的構想。</span></p>
-      <a class="cta" href="https://www.instagram.com/have_a._.rehat?bqrl=MW50ZWYwZHR3ajlvbw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Contact us on Instagram</a>
-    </div>
+    </section>
   </div>
-</div></section>
+</section>
 </main>
-<footer class="frame footer"><div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div><div class="row-links"><a href="https://portaly.cc/havearehat" target="_blank" rel="noopener noreferrer">Portaly</a><a href="https://portaly.cc/en/havearehat/pages/about" target="_blank" rel="noopener noreferrer">About</a> <a href="https://www.instagram.com/have_a._.rehat?bqrl=MW50ZWYwZHR3ajlvbw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a> <a href="https://www.threads.com/@have_a._.rehat?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">Threads</a> <a href="https://xhslink.cn/m/2afzgCZY64H" target="_blank" rel="noopener noreferrer">RedNote</a></div></footer>
+<footer class="frame footer">
+  <div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div>
+  <div class="row-links footer-socials">
+    <a href="https://www.instagram.com/have_a._.rehat/" target="_blank" rel="noopener noreferrer"><span class="ui-icon ui-icon-instagram" aria-hidden="true"></span><span class="icon-label">Instagram </span>@have_a._.rehat</a>
+    <a href="https://www.threads.com/@have_a._.rehat" target="_blank" rel="noopener noreferrer"><span class="ui-icon ui-icon-threads" aria-hidden="true"></span><span class="icon-label">Threads </span>@have_a._.rehat</a>
+    <a href="https://xhslink.cn/m/2afzgCZY64H" target="_blank" rel="noopener noreferrer"><span class="ui-icon ui-icon-book" aria-hidden="true"></span><span class="icon-label">Xiaohongshu </span>HaveARehat_不赶市集</a>
+  </div>
+</footer>
 <script src="navigation.js"></script>
 <script type="module" src="home-markets.js"></script>
 </body></html>
