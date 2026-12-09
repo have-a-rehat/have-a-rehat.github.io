@@ -87,9 +87,9 @@ def build(lang):
         return f"<details><summary>{question}</summary><p>{answer}</p></details>"
 
     programme = []
-    for weekend in DATA["weekends"]:
+    for number, weekend in enumerate(DATA["weekends"], start=1):
         programme.append(
-            f'<li><p class="guide-date">{value(weekend["dates"], pending)}</p>'
+            f'<li id="weekend-{number}"><p class="guide-date">{value(weekend["dates"], pending)}</p>'
             f'<h3>{value(weekend["name"], pending)}</h3>'
             f'<p>{value(weekend["description"], pending)}</p></li>'
         )

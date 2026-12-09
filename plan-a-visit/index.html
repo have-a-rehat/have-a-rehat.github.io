@@ -2,65 +2,163 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan a visit | HAVE A REHAT</title>
-<link rel="stylesheet" href="../style.css"></head>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="calendar.css"></head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="frame mast"><a class="wordmark" href="../">HAVE A REHAT</a>
 <nav aria-label="Main navigation"><a href="../#markets">Market</a><a href="../#curated-store">Curated Store</a><a href="./">Plan a visit</a><a href="../book-an-experience/">Book an experience</a><a href="../recruitment/">Become a vendor</a></nav></header>
 <main id="content" class="frame">
 <a class="crumb" href="../">← Back to HAVE A REHAT</a>
-<section class="recruit-intro"><h1>Plan a Visit</h1><p>Choose a project for dates, opening hours, locations, admission and travel details.</p></section>
+<section class="recruit-intro"><h1>Plan a Visit</h1><p>See what’s coming next, then browse market dates, themes and opening hours.</p>
+  <p><a class="cta" href="#cny-market">CNY Market pre-registration</a></p>
+</section>
 <section class="section visit-markets" aria-labelledby="visit-markets-title">
-  <div class="section-head"><h2 id="visit-markets-title">Market Calendar</h2></div>
-  <ol class="visit-list">
-    <li class="visit-row">
-      <h3>Xmas Market</h3>
-      <dl class="visit-facts">
-        <div><dt>Dates</dt><dd>19–20 December 2026</dd></div>
-        <div><dt>Hours</dt><dd>2–10 pm</dd></div>
-        <div><dt>Venue</dt><dd>Sunway Puteri Hills</dd></div>
-      </dl>
-      <p>Sanrio photo spot, Christmas finds and a stamp trail.</p>
-      <a class="cta" href="../xmas-market/#event-details">Market details</a>
-    </li>
-    <li class="visit-row">
-      <h3>New Year’s Eve Market</h3>
-      <dl class="visit-facts">
-        <div><dt>Date</dt><dd>31 December 2026</dd></div>
-        <div><dt>Hours</dt><dd>5 pm–midnight</dd></div>
-        <div><dt>Venue</dt><dd>Sunway Puteri Hills</dd></div>
-      </dl>
-      <p>Year-end finds, independent fashion and a place to catch up.</p>
-      <a class="cta" href="../new-years-eve-market/#event-details">Market details</a>
-    </li>
-    <li class="visit-row" id="cny-market">
-      <h3>CNY Market</h3>
-      <dl class="visit-facts">
-        <div><dt>Planned dates</dt><dd>2–3, 9–10, 16–17, 23–24 and 30–31 January 2027</dd></div>
-        <div><dt>Hours</dt><dd>To be announced</dd></div>
-        <div><dt>Planned venue</dt><dd>ViewPoint, Sunway Puteri Hills</dd></div>
-      </dl>
-      <p>Five weekend themes: local makers, New Year gifting, festive fashion, flowers and lifestyle, and festive food.</p>
-      <div class="visit-signup">
-        <a class="recruit-action" href="https://docs.google.com/forms/d/e/1FAIpQLSfFde5ADKbWm6nJDKLnqOcEWnWTDOm9dFTTd9BLsBoqWxiIBw/viewform">Visitor pre-registration</a>
-        <p>Pre-register to receive a small Lunar New Year gift. Collection details will be announced separately.<span class="zh-note" lang="zh-Hant">預先登記即可獲得一份新年小禮物，領取方式與時間將另行公布。</span></p>
-      </div>
-      <a class="cta" href="../cny-market/#programme">See the five weekends</a>
-    </li>
-    <li class="visit-row">
-      <h3>Sireh Market</h3>
-      <dl class="visit-facts">
-        <div><dt>Dates</dt><dd>27–28 March and 3–4 April 2027</dd></div>
-        <div><dt>Hours</dt><dd>9 am–6 pm</dd></div>
-        <div><dt>Venue</dt><dd>Sireh Park, Iskandar Puteri</dd></div>
-      </dl>
-      <p>Local flavours, makers, lifestyle finds and The Farmers’ Table programme.</p>
-      <a class="cta" href="../sireh-market/#event-details">Market details</a>
-    </li>
-  </ol>
+  <div class="visit-heading section-head">
+    <h2 id="visit-markets-title">Market Calendar</h2>
+    <div class="visit-view" id="visit-views" role="group" aria-label="Market calendar view" hidden>
+      <button type="button" aria-controls="visit-timeline" aria-pressed="true" id="visit-list-button">Timeline</button>
+      <button type="button" aria-controls="visit-calendar" aria-pressed="false" id="visit-calendar-button">Calendar</button>
+    </div>
+  </div>
+  <aside class="visit-countdown" id="visit-countdown" aria-label="Market countdown" hidden>
+    <div>
+      <p class="visit-countdown-label" id="visit-next-label">Next market</p>
+      <a id="visit-next-link"></a>
+      <p id="visit-next-date"></p>
+    </div>
+    <p class="visit-countdown-time"><strong id="visit-days"></strong><span id="visit-days-label"></span></p>
+  </aside>
+  <div id="visit-timeline">
+    <ol class="visit-list" aria-label="Market dates in chronological order">
+      <li class="visit-row" id="xmas-market" tabindex="-1" data-start="2026-12-19" data-end="2026-12-20">
+        <div class="visit-date"><strong><time datetime="2026-12-19">19</time>–<time datetime="2026-12-20">20</time></strong><span>December 2026</span></div>
+        <div class="visit-event">
+          <h3><a href="../xmas-market/#event-details">Xmas Market</a></h3>
+          <p>Sanrio photo spot, Christmas finds and a stamp trail.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>2–10 pm</dd></div>
+            <div><dt>Venue</dt><dd>Sunway Puteri Hills</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="new-years-eve-market" tabindex="-1" data-start="2026-12-31" data-end="2026-12-31">
+        <div class="visit-date"><strong><time datetime="2026-12-31">31</time></strong><span>December 2026</span></div>
+        <div class="visit-event">
+          <h3><a href="../new-years-eve-market/#event-details">New Year’s Eve Market</a></h3>
+          <p>Year-end finds, independent fashion and a place to catch up.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>5 pm–midnight</dd></div>
+            <div><dt>Venue</dt><dd>Sunway Puteri Hills</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="cny-weekend-1" tabindex="-1" data-start="2027-01-02" data-end="2027-01-03">
+        <div class="visit-date"><strong><time datetime="2027-01-02">2</time>–<time datetime="2027-01-03">3</time></strong><span>January 2027</span></div>
+        <div class="visit-event">
+        <p class="market-series">CNY Market · Planned dates</p>
+          <h3><a href="../cny-market/en/#weekend-1">The Local Makers Market</a></h3>
+          <p>Independent designers, illustration, ceramics and local crafts.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>To be announced</dd></div>
+            <div><dt>Planned venue</dt><dd>ViewPoint, Sunway Puteri Hills</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="cny-weekend-2" tabindex="-1" data-start="2027-01-09" data-end="2027-01-10">
+        <div class="visit-date"><strong><time datetime="2027-01-09">9</time>–<time datetime="2027-01-10">10</time></strong><span>January 2027</span></div>
+        <div class="visit-event">
+        <p class="market-series">CNY Market · Planned dates</p>
+          <h3><a href="../cny-market/en/#weekend-2">The New Year Gift Market</a></h3>
+          <p>Festive gift sets, artisanal products, personalised gifts and paper goods.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>To be announced</dd></div>
+            <div><dt>Planned venue</dt><dd>ViewPoint, Sunway Puteri Hills</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="cny-weekend-3" tabindex="-1" data-start="2027-01-16" data-end="2027-01-17">
+        <div class="visit-date"><strong><time datetime="2027-01-16">16</time>–<time datetime="2027-01-17">17</time></strong><span>January 2027</span></div>
+        <div class="visit-event">
+        <p class="market-series">CNY Market · Planned dates</p>
+          <h3><a href="../cny-market/en/#weekend-3">The New Year Wardrobe</a></h3>
+          <p>Local fashion, modern oriental wear, jewellery and accessories.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>To be announced</dd></div>
+            <div><dt>Planned venue</dt><dd>ViewPoint, Sunway Puteri Hills</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="cny-weekend-4" tabindex="-1" data-start="2027-01-23" data-end="2027-01-24">
+        <div class="visit-date"><strong><time datetime="2027-01-23">23</time>–<time datetime="2027-01-24">24</time></strong><span>January 2027</span></div>
+        <div class="visit-event">
+        <p class="market-series">CNY Market · Planned dates</p>
+          <h3><a href="../cny-market/en/#weekend-4">The Flower &amp; Living Market</a></h3>
+          <p>Festive flowers and plants, homeware, fragrance and décor.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>To be announced</dd></div>
+            <div><dt>Planned venue</dt><dd>ViewPoint, Sunway Puteri Hills</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="cny-weekend-5" tabindex="-1" data-start="2027-01-30" data-end="2027-01-31">
+        <div class="visit-date"><strong><time datetime="2027-01-30">30</time>–<time datetime="2027-01-31">31</time></strong><span>January 2027</span></div>
+        <div class="visit-event">
+        <p class="market-series">CNY Market · Planned dates</p>
+          <h3><a href="../cny-market/en/#weekend-5">The New Year Food Market</a></h3>
+          <p>Traditional delicacies, festive cookies, artisanal foods and reunion-table favourites.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>To be announced</dd></div>
+            <div><dt>Planned venue</dt><dd>ViewPoint, Sunway Puteri Hills</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="sireh-weekend-1" tabindex="-1" data-start="2027-03-27" data-end="2027-03-28">
+        <div class="visit-date"><strong><time datetime="2027-03-27">27</time>–<time datetime="2027-03-28">28</time></strong><span>March 2027</span></div>
+        <div class="visit-event">
+          <h3><a href="../sireh-market/#event-details">Sireh Market</a></h3>
+          <p>Local flavours, makers and The Farmers’ Table programme.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>9 am–6 pm</dd></div>
+            <div><dt>Venue</dt><dd>Sireh Park, Iskandar Puteri</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="visit-row" id="sireh-weekend-2" tabindex="-1" data-start="2027-04-03" data-end="2027-04-04">
+        <div class="visit-date"><strong><time datetime="2027-04-03">3</time>–<time datetime="2027-04-04">4</time></strong><span>April 2027</span></div>
+        <div class="visit-event">
+          <h3><a href="../sireh-market/#event-details">Sireh Market</a></h3>
+          <p>Local flavours, makers and The Farmers’ Table programme.</p>
+          <dl class="visit-facts">
+            <div><dt>Hours</dt><dd>9 am–6 pm</dd></div>
+            <div><dt>Venue</dt><dd>Sireh Park, Iskandar Puteri</dd></div>
+          </dl>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <section class="visit-calendar" id="visit-calendar" aria-labelledby="visit-month" hidden>
+    <div class="visit-month-nav">
+      <button type="button" id="visit-prev" aria-label="Previous month">Previous</button>
+      <h3 id="visit-month" aria-live="polite"></h3>
+      <button type="button" id="visit-next" aria-label="Next month">Next</button>
+    </div>
+    <table class="visit-month-grid" aria-labelledby="visit-month">
+      <thead><tr><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th><th scope="col"><abbr title="Sunday">Sun</abbr></th></tr></thead>
+      <tbody id="visit-month-days"></tbody>
+    </table>
+    <ol class="visit-month-agenda" id="visit-month-agenda" aria-label="Markets this month"></ol>
+    <p id="visit-no-events" hidden>No markets scheduled this month.</p>
+  </section>
+  <aside class="visit-signup" id="cny-market" aria-label="CNY Market visitor pre-registration">
+    <h3>CNY Market visitor pre-registration</h3>
+    <a class="recruit-action" href="https://docs.google.com/forms/d/e/1FAIpQLSfFde5ADKbWm6nJDKLnqOcEWnWTDOm9dFTTd9BLsBoqWxiIBw/viewform">Visitor pre-registration</a>
+    <p>Pre-register to receive a small Lunar New Year gift. Collection details will be announced separately.<span class="zh-note" lang="zh-Hant">預先登記即可獲得一份新年小禮物，領取方式與時間將另行公布。</span></p>
+  </aside>
 </section>
 <section class="section"><div class="section-head"><h2>Curated Store</h2></div><div class="directory"><a href="../gaigai/#event-details"><span>GAIGAI</span><small>Sunway Puteri Hills</small></a><a href="../cny-exclusive-cookie-lane/#event-details"><span>CNY Exclusive Cookie Lane</span><small>New Year cookies and baked goods</small></a><a href="../new-year-workshop/#event-details"><span>CNY Exclusive New Year Workshop</span><small>New Year crafts</small></a><a href="../new-year-wardrobe/#event-details"><span>CNY Exclusive New Year Wardrobe</span><small>New Year outfits and independent fashion</small></a></div></section><section class="section"><div class="section-head"><h2>Campaigns and programmes</h2></div><div class="directory"><a href="../2027-new-year-festival/#event-details"><span>2027 New Year Festival</span><small>New Year, New Yang</small></a><a href="../farmers-table/#event-details"><span>The Farmers’ Table</span><small>A curated programme by Sireh Market</small></a></div></section>
 </main>
 <footer class="frame footer"><div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div><div class="row-links"><a href="../#archive">Event archive</a><a href="https://portaly.cc/havearehat" target="_blank" rel="noopener noreferrer">Portaly</a><a href="https://portaly.cc/en/havearehat/pages/about" target="_blank" rel="noopener noreferrer">About</a></div></footer>
 <script src="../navigation.js"></script>
+<script src="calendar.js" defer></script>
 </body></html>

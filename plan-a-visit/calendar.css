@@ -1,0 +1,143 @@
+.visit-heading { align-items: center; }
+
+.visit-view,
+.visit-month-nav {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.visit-view button,
+.visit-month-nav button {
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: .35rem .65rem;
+  cursor: pointer;
+}
+
+.visit-view button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.visit-view[hidden],
+.visit-calendar[hidden],
+.visit-countdown[hidden] { display: none; }
+
+.visit-countdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(1rem, 4vw, 2rem);
+  margin-bottom: 1.15rem;
+}
+
+.visit-countdown-label,
+.market-series { font-size: .82rem; font-weight: 650; }
+
+#visit-next-link {
+  font-family: Georgia, serif;
+  font-size: clamp(1.35rem, 4vw, 2.25rem);
+  text-underline-offset: .16em;
+}
+
+.visit-countdown-time {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.visit-countdown-time strong {
+  font-size: clamp(1.7rem, 6vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.visit-countdown-time span { font-size: .8rem; }
+
+.visit-list { margin: 0; padding: 0; list-style: none; }
+
+.visit-row {
+  display: grid;
+  grid-template-columns: minmax(5.8rem, 1fr) minmax(0, 4fr);
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.visit-row:last-child { border-bottom: 1px solid var(--line); }
+.visit-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.visit-date, .visit-event { display: grid; align-content: start; gap: .4rem; }
+.visit-date { font-size: .85rem; }
+.visit-date strong { font-size: clamp(1.15rem, 4vw, 2.1rem); line-height: 1; }
+.visit-event h3 { font-size: clamp(1.15rem, 3vw, 1.65rem); }
+.visit-event h3 a { text-underline-offset: .14em; }
+.market-series { color: var(--muted); }
+
+.visit-facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin: .15rem 0 0;
+  gap: .4rem 1.2rem;
+  font-size: .88rem;
+}
+
+.visit-facts dt, .visit-facts dd { display: inline; }
+.visit-facts dt { font-weight: 650; }
+.visit-facts dd { margin: 0 0 0 .35rem; }
+
+.visit-calendar { border: 1px solid var(--line); padding: clamp(.75rem, 3vw, 1.25rem); }
+.visit-month-nav { justify-content: space-between; gap: .35rem; }
+.visit-month-nav h3 { text-align: center; }
+.visit-month-nav button:disabled { opacity: .55; cursor: default; }
+
+.visit-month-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: .9rem 0;
+  text-align: center;
+}
+
+.visit-month-grid th, .visit-month-grid td { border: 1px solid var(--line); }
+.visit-month-grid th { font-size: .8rem; padding: .35rem 0; }
+.visit-month-grid th abbr { text-decoration: none; }
+
+.visit-month-grid td a, .visit-month-grid td span {
+  display: grid;
+  min-height: 2.6rem;
+  place-items: center;
+}
+
+.visit-month-grid td a {
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+.visit-month-grid [aria-current="date"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.visit-month-agenda { margin: 0; padding-left: 1.15rem; }
+.visit-month-agenda:empty { display: none; }
+
+.visit-signup {
+  display: grid;
+  gap: .65rem;
+  justify-items: start;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background: var(--green);
+  scroll-margin-top: 1rem;
+}
+
+@media (max-width: 560px) {
+  .visit-heading h2 { margin-bottom: .65rem; }
+  .visit-row { gap: .75rem; }
+  .visit-month-nav button { padding-inline: .45rem; font-size: .8rem; }
+}
