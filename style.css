@@ -426,3 +426,6 @@
 .programme-slot h4 { margin: 0; font-size: 1rem; }
 .programme-slot-theme { display: block; font-weight: 600; color: var(--muted); }
 .programme-interest-heading { margin: 1.15rem 0 0; }
+.programme-application-note { background: var(--green); padding: .65rem .8rem; }
+.programme-application-status { color: var(--red); }
+.programme-slot [data-programme-application][hidden] { display: none; }
