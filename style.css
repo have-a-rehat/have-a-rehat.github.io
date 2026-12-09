@@ -213,7 +213,12 @@
   font: 500 clamp(1.4rem, 2.55vw, 2rem)/1.1 Georgia, serif;
   letter-spacing: -.03em;
 }
-.intent-strip a:hover strong { text-decoration: underline; text-underline-offset: .18em; }
+.intent-strip a:hover strong,
+.intent-strip a:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.intent-strip a:focus-visible { outline-offset: -4px; }
 .intent-strip span:not(.intent-arrow) { font-size: .87rem; color: var(--muted); }
 .intent-arrow { position: absolute; top: 1rem; right: 1rem; }
 .project-section {
