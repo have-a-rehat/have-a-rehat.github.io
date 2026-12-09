@@ -23,15 +23,16 @@ h3 { font-size: var(--heading-group); line-height: 1.2; letter-spacing: -.025em;
 html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-header-height, 76px) + .35rem); }
 .home-page {
   --paper: #fdfefe;
-  --ink: #2e2b23;
-  --muted: #565449;
-  --line: #d9d6c9;
-  --green: #e9eddf;
+  --ink: #17283d;
+  --muted: #47566a;
+  --line: #d3dce5;
   --red: #8b2128;
-  --forest: #3c4833;
-  --forest-dark: #293424;
-  --cream: #f7f3e9;
-  --announcement-accent: #efe7d0;
+  --brand-blue: #0b4e9d;
+  --brand-navy: #012b65;
+  --brand-cream: #fffae9;
+  --brand-info: #edf4fa;
+  --green: var(--brand-info);
+  --announcement-accent: var(--brand-cream);
 }
 
 .home-page[data-next-market-theme="xmas"] { --announcement-accent: #f3d6cb; }
@@ -55,22 +56,26 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   object-fit: cover;
 }
 
+.home-page .site-mast .wordmark { color: var(--brand-blue); }
+
 .home-page .site-mast .site-menu-visit {
-  background: var(--green);
-  color: var(--forest-dark);
+  background: var(--brand-info);
+  color: var(--brand-navy);
 }
 
 .home-page .site-mast .site-menu-vendor,
 .home-page .recruit-action {
-  background: var(--forest);
+  background: var(--brand-blue);
   color: var(--paper);
 }
 
-.home-page .recruit-action:hover { background: var(--forest-dark); }
+.home-page .recruit-action:hover { background: var(--brand-navy); }
+.home-page .enquiry-action { color: var(--brand-blue); }
+.home-page .enquiry-action:hover { background: var(--brand-info); color: var(--brand-navy); }
 
 .home-page .home-market-bar,
 .home-page .home-next-market {
-  background: var(--forest-dark);
+  background: var(--brand-navy);
   color: var(--paper);
 }
 
@@ -79,16 +84,16 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 
 .home-page .campaign-caption,
 .home-page .programme-contact,
-.home-page .home-recruitment-card { background: var(--cream); }
+.home-page .home-recruitment-card { background: var(--brand-cream); }
 
 .home-page .home-recruitment-card { border-color: var(--line); }
 .home-page .home-recruitment-card[data-urgent] .home-recruitment-timing strong { color: var(--red); }
 
 .home-page .intent-strip a {
-  background: var(--green);
-  color: var(--forest-dark);
+  background: var(--brand-info);
+  color: var(--brand-blue);
 }
-.home-page .intent-strip a:hover { background: #dde4d2; }
+.home-page .intent-strip a:hover { background: #e0edf8; }
 .home-page .intent-strip a:hover strong,
 .home-page .intent-strip a:focus-visible strong { text-decoration: none; }
 .home-page .intent-strip a:focus-visible {
@@ -102,22 +107,45 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   color: var(--ink);
 }
 
+.home-page #markets .xmas {
+  --market-accent: #795051;
+  --market-surface: #fcf6f3;
+}
+
+.home-page #markets .nye {
+  --market-accent: #8a572f;
+  --market-surface: #fcf7ee;
+}
+
+.home-page #markets .cny,
+.home-page #cny-exclusive-cookie-lane,
+.home-page #new-year-wardrobe {
+  --market-accent: #a92a34;
+  --market-surface: #fff5f3;
+}
+
+.home-page #markets .sireh {
+  --market-accent: #626334;
+  --market-surface: #f7f7ed;
+}
+
 .home-page .home-columns .market-card {
   border-color: var(--line);
-  background: var(--cream);
+  border-block-start: 3px solid var(--market-accent, var(--brand-blue));
+  background: var(--market-surface, var(--brand-info));
   color: var(--ink);
 }
 
 .home-page .home-columns .market-card:hover {
-  border-color: var(--forest);
+  border-color: var(--market-accent, var(--brand-blue));
   box-shadow: none;
   transform: none;
 }
 
-.home-page .home-columns .market-card .mark { color: var(--forest); }
+.home-page .home-columns .market-card .mark { color: var(--market-accent, var(--brand-blue)); }
 .home-page .home-columns .recruit-badge {
-  background: var(--green);
-  color: var(--forest-dark);
+  background: var(--paper);
+  color: var(--brand-blue);
 }
 
 .home-page .subtitle { max-width: 38ch; }
