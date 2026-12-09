@@ -71,6 +71,7 @@ function showMarketCountdown(events) {
       return;
     }
 
+    document.body.dataset.nextMarketTheme = event.row.dataset.marketTheme || "";
     const days = Math.max(0, (event.start - today) / dayInMilliseconds);
     updateCountdown("home-next-market", upcoming, event, days);
 

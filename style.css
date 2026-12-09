@@ -36,6 +36,25 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   --lantern-blue: #16a1e7;
   --clay: #d68752;
   --mustard: #c1b169;
+  --announcement-bg: var(--ink);
+  --announcement-accent: var(--cream);
+}
+
+.home-page[data-next-market-theme="xmas"] {
+  --announcement-bg: #512730;
+  --announcement-accent: #f9c9b8;
+}
+.home-page[data-next-market-theme="nye"] {
+  --announcement-bg: #30283b;
+  --announcement-accent: #f3b883;
+}
+.home-page[data-next-market-theme="cny"] {
+  --announcement-bg: #701d27;
+  --announcement-accent: #ffdea1;
+}
+.home-page[data-next-market-theme="farmers"] {
+  --announcement-bg: #273824;
+  --announcement-accent: #e6d586;
 }
 
 .home-hero {
@@ -61,28 +80,53 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 }
 
 .home-page .site-mast .site-menu-vendor,
-.home-page .recruit-action,
-.home-page .home-market-bar,
-.home-page .home-next-market {
+.home-page .recruit-action {
   background: var(--forest);
   color: var(--paper);
 }
 
 .home-page .recruit-action:hover { background: var(--forest-dark); }
 
-.home-page .intent-strip a,
+.home-page .home-market-bar,
+.home-page .home-next-market {
+  background: var(--announcement-bg);
+  color: var(--paper);
+}
+
+.home-page .home-market-bar-label,
+.home-page .home-next-label,
+.home-page .home-market-bar-days,
+.home-page .home-next-days { color: var(--announcement-accent); }
+
 .home-page .campaign-caption,
 .home-page .programme-contact { background: var(--cream); }
 
-.home-page .intent-strip a:first-child {
-  background: #e5f5fc;
-  box-shadow: inset 0 -2px var(--lantern-blue);
+.home-page .intent-strip {
+  gap: .45rem;
+  border: 0;
+  background: transparent;
+}
+
+.home-page .intent-strip .intent-visit { background: #0b4e9d; color: var(--paper); }
+.home-page .intent-strip .intent-experience { background: var(--clay); color: var(--ink); }
+.home-page .intent-strip .intent-vendor { background: var(--forest); color: var(--paper); }
+.home-page .intent-strip a span:not(.intent-arrow) { color: inherit; }
+.home-page .intent-strip a:hover strong,
+.home-page .intent-strip a:focus-visible strong { text-decoration: none; }
+.home-page .intent-strip a:hover { box-shadow: inset 0 0 0 2px currentColor; }
+.home-page .intent-strip a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
 }
 
 .home-page .home-recruitment-card {
   border-color: var(--line);
+  border-inline-start: 3px solid var(--forest);
   background: var(--sand);
 }
+
+.home-page .home-recruitment-card[data-urgent] { border-inline-start-color: var(--red); }
+.home-page .home-recruitment-card[data-urgent] .home-recruitment-timing strong { color: var(--red); }
 
 .home-page .home-recruitment-early {
   border-color: var(--forest);
@@ -96,8 +140,8 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 .home-page .home-columns .sireh { background: var(--mustard); color: var(--ink); }
 
 .home-page .home-columns .recruit-badge {
-  background: var(--sand);
-  color: var(--ink);
+  background: var(--green);
+  color: var(--forest-dark);
 }
 
 .home-page .subtitle { max-width: 38ch; }
