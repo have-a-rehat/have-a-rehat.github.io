@@ -429,3 +429,11 @@
 .programme-application-note { background: var(--green); padding: .65rem .8rem; }
 .programme-application-status { color: var(--red); }
 .programme-slot [data-programme-application][hidden] { display: none; }
+.directory-item {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.directory-item h3 {
+  font-size: 1rem;
+  line-height: 1.6;
+}
