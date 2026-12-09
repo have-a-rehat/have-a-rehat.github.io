@@ -24,38 +24,20 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 .home-page {
   --paper: #fdfefe;
   --ink: #2e2b23;
-  --muted: #555044;
-  --line: #c4b8a3;
-  --green: #e9ecdc;
+  --muted: #565449;
+  --line: #d9d6c9;
+  --green: #e9eddf;
   --red: #8b2128;
   --forest: #3c4833;
-  --forest-dark: #2d3527;
-  --cream: #fdeed9;
-  --sand: #f5efe4;
-  --lantern-red: #c3232b;
-  --lantern-blue: #16a1e7;
-  --clay: #d68752;
-  --mustard: #c1b169;
-  --announcement-bg: var(--ink);
-  --announcement-accent: var(--cream);
+  --forest-dark: #293424;
+  --cream: #f7f3e9;
+  --announcement-accent: #efe7d0;
 }
 
-.home-page[data-next-market-theme="xmas"] {
-  --announcement-bg: #512730;
-  --announcement-accent: #f9c9b8;
-}
-.home-page[data-next-market-theme="nye"] {
-  --announcement-bg: #30283b;
-  --announcement-accent: #f3b883;
-}
-.home-page[data-next-market-theme="cny"] {
-  --announcement-bg: #701d27;
-  --announcement-accent: #ffdea1;
-}
-.home-page[data-next-market-theme="farmers"] {
-  --announcement-bg: #273824;
-  --announcement-accent: #e6d586;
-}
+.home-page[data-next-market-theme="xmas"] { --announcement-accent: #f3d6cb; }
+.home-page[data-next-market-theme="nye"] { --announcement-accent: #f0e0bd; }
+.home-page[data-next-market-theme="cny"] { --announcement-accent: #f2dabe; }
+.home-page[data-next-market-theme="farmers"] { --announcement-accent: #e5e4bf; }
 
 .home-hero {
   padding-block: clamp(2rem, 5.5vw, 4.25rem) clamp(1.6rem, 4.25vw, 3.75rem);
@@ -74,9 +56,8 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 }
 
 .home-page .site-mast .site-menu-visit {
-  background: #e5f5fc;
-  box-shadow: inset 0 -2px var(--lantern-blue);
-  color: var(--ink);
+  background: var(--green);
+  color: var(--forest-dark);
 }
 
 .home-page .site-mast .site-menu-vendor,
@@ -89,56 +70,51 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
 
 .home-page .home-market-bar,
 .home-page .home-next-market {
-  background: var(--announcement-bg);
+  background: var(--forest-dark);
   color: var(--paper);
 }
 
-.home-page .home-market-bar-label,
-.home-page .home-next-label,
 .home-page .home-market-bar-days,
 .home-page .home-next-days { color: var(--announcement-accent); }
 
 .home-page .campaign-caption,
-.home-page .programme-contact { background: var(--cream); }
+.home-page .programme-contact,
+.home-page .home-recruitment-card { background: var(--cream); }
 
-.home-page .intent-strip {
-  gap: .45rem;
-  border: 0;
-  background: transparent;
+.home-page .home-recruitment-card { border-color: var(--line); }
+.home-page .home-recruitment-card[data-urgent] .home-recruitment-timing strong { color: var(--red); }
+
+.home-page .intent-strip a {
+  background: var(--green);
+  color: var(--forest-dark);
 }
-
-.home-page .intent-strip .intent-visit { background: #0b4e9d; color: var(--paper); }
-.home-page .intent-strip .intent-experience { background: var(--clay); color: var(--ink); }
-.home-page .intent-strip .intent-vendor { background: var(--forest); color: var(--paper); }
-.home-page .intent-strip a span:not(.intent-arrow) { color: inherit; }
+.home-page .intent-strip a:hover { background: #dde4d2; }
 .home-page .intent-strip a:hover strong,
 .home-page .intent-strip a:focus-visible strong { text-decoration: none; }
-.home-page .intent-strip a:hover { box-shadow: inset 0 0 0 2px currentColor; }
 .home-page .intent-strip a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -5px;
 }
 
-.home-page .home-recruitment-card {
-  border-color: var(--line);
-  border-inline-start: 3px solid var(--forest);
-  background: var(--sand);
-}
-
-.home-page .home-recruitment-card[data-urgent] { border-inline-start-color: var(--red); }
-.home-page .home-recruitment-card[data-urgent] .home-recruitment-timing strong { color: var(--red); }
-
 .home-page .home-recruitment-early {
-  border-color: var(--forest);
-  background: var(--mustard);
+  border-color: #9b742d;
+  background: #f1e5c7;
   color: var(--ink);
 }
 
-.home-page .home-columns .xmas { background: var(--cream); color: var(--ink); }
-.home-page .home-columns .nye { background: var(--clay); color: var(--ink); }
-.home-page .home-columns .cny { background: var(--lantern-red); color: var(--paper); }
-.home-page .home-columns .sireh { background: var(--mustard); color: var(--ink); }
+.home-page .home-columns .market-card {
+  border-color: var(--line);
+  background: var(--cream);
+  color: var(--ink);
+}
 
+.home-page .home-columns .market-card:hover {
+  border-color: var(--forest);
+  box-shadow: none;
+  transform: none;
+}
+
+.home-page .home-columns .market-card .mark { color: var(--forest); }
 .home-page .home-columns .recruit-badge {
   background: var(--green);
   color: var(--forest-dark);
