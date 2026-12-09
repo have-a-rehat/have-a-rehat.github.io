@@ -248,7 +248,6 @@ def build(lang):
 <footer class="frame footer">
   <div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div>
   <div class="row-links">
-    {site("#archive", t("Event archive", "活動回顧"))}
     {external("https://portaly.cc/havearehat", t("Portaly", "現有 Portaly"))}
     {external("https://portaly.cc/en/havearehat/pages/about", t("About", "關於我們"))}
   </div>
