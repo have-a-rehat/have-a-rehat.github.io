@@ -3,10 +3,49 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home | HAVE A REHAT</title>
 <link rel="stylesheet" href="style.css"></head>
-<body>
+<body class="home-page">
 <a class="skip" href="#content">Skip to content</a>
-<header class="frame mast"><a class="wordmark" href="./">HAVE A REHAT</a>
-<nav aria-label="Main navigation"><a href="./#markets">Market</a><a href="./#curated-store">Curated Store</a><a href="#programme-collaboration">Programme Collaboration</a><a href="plan-a-visit/">Plan a visit</a><a href="book-an-experience/">Book an experience</a><a href="recruitment/">Become a vendor</a></nav></header>
+<aside class="home-market-bar" id="home-market-bar" aria-label="Market countdown" hidden>
+  <div class="frame home-market-bar-inner">
+    <a class="home-market-bar-link" id="home-market-bar-link" href="plan-a-visit/">
+      <span class="home-market-bar-event">
+        <span class="home-market-bar-label" id="home-market-bar-label">Next market</span>
+        <strong id="home-market-bar-name"></strong>
+        <span id="home-market-bar-date"></span>
+      </span>
+      <strong class="home-market-bar-days" id="home-market-bar-days"></strong>
+    </a>
+    <button type="button" id="home-market-bar-close" aria-label="Dismiss market countdown">×</button>
+  </div>
+</aside>
+<header class="frame mast home-mast">
+  <a class="wordmark" href="./">HAVE A REHAT</a>
+  <nav class="home-nav" aria-label="Main navigation">
+    <details>
+      <summary>Market</summary>
+      <ul>
+        <li><a href="#markets">All markets</a></li>
+        <li><a href="xmas-market/">Xmas Market</a></li>
+        <li><a href="new-years-eve-market/">New Year’s Eve Market</a></li>
+        <li><a href="cny-market/">CNY Market</a></li>
+        <li><a href="sireh-market/">The Farmers’ Market</a></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Curated Store</summary>
+      <ul>
+        <li><a href="#curated-store">All Curated Store projects</a></li>
+        <li><a href="gaigai/">GAIGAI Select Store</a></li>
+        <li><a href="cny-exclusive-cookie-lane/">CNY Exclusive Cookie Lane</a></li>
+        <li><a href="new-year-wardrobe/">CNY Exclusive New Year Wardrobe</a></li>
+      </ul>
+    </details>
+    <a href="#programme-collaboration">Programme Collaboration</a>
+    <a href="plan-a-visit/">Plan a visit</a>
+    <a href="book-an-experience/">Book an experience</a>
+    <a href="recruitment/">Become a vendor</a>
+  </nav>
+</header>
 <main id="content" class="frame">
 <section class="home-hero" aria-labelledby="home-title">
   <h1 id="home-title">HAVE A REHAT</h1>
