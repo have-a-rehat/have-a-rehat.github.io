@@ -416,9 +416,13 @@
   gap: .75rem 2rem;
 }
 .programme-slot p { margin-top: .45rem; }
-.programme-slot-time { color: var(--muted); font-weight: 650; }
-.programme-slot .cta { margin-top: .45rem; }
 .programme-slot:last-child { border-bottom: 1px solid var(--line); }
 @media (max-width: 560px) {
   .programme-slot { grid-template-columns: 1fr; justify-items: start; }
 }
+.programme-recruit-group { margin-top: 1.75rem; }
+.programme-recruit-group > p { margin-top: .4rem; }
+.programme-recruit-group > .cta { margin-top: .35rem; }
+.programme-slot h4 { margin: 0; font-size: 1rem; }
+.programme-slot-theme { display: block; font-weight: 600; color: var(--muted); }
+.programme-interest-heading { margin: 1.15rem 0 0; }
