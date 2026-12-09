@@ -22,13 +22,20 @@ h3 { font-size: var(--heading-group); line-height: 1.2; letter-spacing: -.025em;
 
 html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-header-height, 76px) + .35rem); }
 .home-page {
-  --brand-blue: #0b4e9d;
-  --brand-deep: #123966;
   --paper: #fdfefe;
-  --ink: #1d2c3e;
-  --muted: #48596b;
-  --line: #cbd9e7;
-  --green: #eaf2fb;
+  --ink: #301104;
+  --muted: #625143;
+  --line: #dac7b0;
+  --green: #eeecdf;
+  --red: #794333;
+  --olive: #5a5836;
+  --olive-dark: #454229;
+  --oat: #e3d5c5;
+  --cream: #f5eadc;
+  --rose: #d09d88;
+  --taupe: #a29182;
+  --ochre: #cf8a30;
+  --gold-tint: #f4dfae;
 }
 
 .home-hero {
@@ -47,27 +54,44 @@ html { scroll-padding-top: calc(var(--home-market-offset, 0px) + var(--site-head
   object-fit: cover;
 }
 
-.home-page .wordmark,
-.home-page .intent-strip strong,
-.home-page .site-mast .site-menu-visit { color: var(--brand-blue); }
-
-.home-page .site-mast .site-menu-visit { background: var(--green); }
-.home-page .site-mast .site-menu-vendor {
-  background: var(--brand-deep);
-  color: var(--paper);
+.home-page .site-mast .site-menu-visit {
+  background: var(--cream);
+  color: var(--ink);
 }
 
-.home-page .home-market-bar,
+.home-page .site-mast .site-menu-vendor,
 .home-page .recruit-action {
-  background: var(--brand-blue);
+  background: var(--olive);
   color: var(--paper);
 }
-.home-page .recruit-action:hover { background: var(--brand-deep); }
+
+.home-page .recruit-action:hover { background: var(--olive-dark); }
+
+.home-page .intent-strip a,
+.home-page .campaign-caption,
+.home-page .programme-contact { background: var(--cream); }
 
 .home-page .home-recruitment-card {
   border-color: var(--line);
-  background: var(--green);
+  background: var(--cream);
 }
+
+.home-page .home-recruitment-early {
+  border-color: var(--ochre);
+  background: var(--gold-tint);
+  color: var(--ink);
+}
+
+.home-page .home-columns .xmas { background: var(--oat); color: var(--ink); }
+.home-page .home-columns .nye { background: var(--taupe); color: var(--ink); }
+.home-page .home-columns .cny { background: var(--rose); color: var(--ink); }
+.home-page .home-columns .sireh { background: var(--olive); color: var(--paper); }
+
+.home-page .home-columns .recruit-badge {
+  background: var(--cream);
+  color: var(--ink);
+}
+
 .home-page .subtitle { max-width: 38ch; }
 .home-page .original-bio { max-width: 40ch; font-size: .95rem; }
 .home-intro {
