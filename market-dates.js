@@ -34,3 +34,11 @@ export function dateRange(event) {
   if (typeof longDate.formatRange === "function") return longDate.formatRange(event.start, event.end);
   return `${longDate.format(event.start)} – ${longDate.format(event.end)}`;
 }
+
+export function daysUntil(time, today) {
+  return (Date.parse(time?.dateTime) - today) / dayInMilliseconds;
+}
+
+export function daysText(days, suffix) {
+  return `${days} ${days === 1 ? "day" : "days"} ${suffix}`;
+}

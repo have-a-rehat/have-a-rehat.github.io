@@ -83,20 +83,38 @@
   </span>
   <span class="home-next-days" id="home-next-market-days"></span>
 </a>
+<section class="home-recruitment" id="recruitment-highlights" aria-labelledby="home-recruitment-title" hidden>
+  <h2 id="home-recruitment-title">Now recruiting <span lang="zh-Hant">市集招募</span></h2>
+  <ul class="home-recruitment-list" role="list"></ul>
+</section>
+<template id="home-recruitment-card">
+  <li class="home-recruitment-card">
+    <div class="home-recruitment-info">
+      <h3></h3>
+      <p class="home-recruitment-timing" data-market-timing><span></span><strong></strong></p>
+    </div>
+    <div class="home-recruitment-early" data-market-early hidden>
+      <span>Early Bird</span>
+      <strong></strong>
+      <time></time>
+    </div>
+    <div class="home-recruitment-action"></div>
+  </li>
+</template>
 <div class="home-columns">
   <section id="markets" aria-labelledby="market-title">
     <header class="column-head">
       <h2 id="market-title">Market</h2>
       <p>Explore our four markets, their programmes and related events.<span class="zh-note" lang="zh-Hant">不趕市集。留點時間逛逛攤位，也聽聽做東西的人說故事。</span></p>
     </header>
-    <div class="market-grid"><a class="market-card xmas" href="xmas-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">✳</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
-<div class="home-card-copy"><strong>Xmas Market</strong><p class="home-card-description">Meet up with friends this Christmas.<span class="zh-note" lang="zh-Hant">聖誕見一面，順路挑份禮物。</span></p></div></a><a class="market-card nye" href="new-years-eve-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">◐</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
-<div class="home-card-copy"><strong>New Year's Eve Market</strong><p class="home-card-description">One last get-together before the new year.<span class="zh-note" lang="zh-Hant">今年的最後一晚，約在市集見。</span></p></div></a><a class="market-card cny" href="cny-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">✺</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
-<div class="home-card-copy"><strong>CNY Market</strong><p class="home-card-description">2027 New Year Festival<span class="zh-note" lang="zh-Hant">年禮、新衣、團圓菜，慢慢備過年。</span></p></div></a><a class="market-card sireh" href="sireh-market/">
-<div class="card-top"><span aria-hidden="true" class="mark">❋</span><span class="home-card-meta"><span class="recruit-badge">Recruiting</span><span aria-hidden="true">↗</span></span></div>
+    <div class="market-grid"><a class="market-card xmas" href="xmas-market/" data-recruitment-market="xmas-market-deadlines">
+<div class="card-top"><span aria-hidden="true" class="mark">✳</span><span class="home-card-meta"><span class="recruit-badge" hidden>Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>Xmas Market</strong><p class="home-card-description">Meet up with friends this Christmas.<span class="zh-note" lang="zh-Hant">聖誕見一面，順路挑份禮物。</span></p></div></a><a class="market-card nye" href="new-years-eve-market/" data-recruitment-market="nye-market-deadlines">
+<div class="card-top"><span aria-hidden="true" class="mark">◐</span><span class="home-card-meta"><span class="recruit-badge" hidden>Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>New Year's Eve Market</strong><p class="home-card-description">One last get-together before the new year.<span class="zh-note" lang="zh-Hant">今年的最後一晚，約在市集見。</span></p></div></a><a class="market-card cny" href="cny-market/" data-recruitment-market="cny-market-deadlines">
+<div class="card-top"><span aria-hidden="true" class="mark">✺</span><span class="home-card-meta"><span class="recruit-badge" hidden>Recruiting</span><span aria-hidden="true">↗</span></span></div>
+<div class="home-card-copy"><strong>CNY Market</strong><p class="home-card-description">2027 New Year Festival<span class="zh-note" lang="zh-Hant">年禮、新衣、團圓菜，慢慢備過年。</span></p></div></a><a class="market-card sireh" href="sireh-market/" data-recruitment-market="farmers-market-deadlines">
+<div class="card-top"><span aria-hidden="true" class="mark">❋</span><span class="home-card-meta"><span class="recruit-badge" hidden>Recruiting</span><span aria-hidden="true">↗</span></span></div>
 <div class="home-card-copy"><strong>The Farmers’ Market</strong><p class="home-card-description">A Little Closer to Nature<span class="zh-note" lang="zh-Hant">到樹下走走，認識在地的人和味道。</span></p></div></a></div>
   </section>
   <section id="curated-store" aria-labelledby="store-title">

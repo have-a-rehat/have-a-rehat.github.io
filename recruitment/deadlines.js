@@ -1,16 +1,8 @@
-import { todayInMalaysia, dayInMilliseconds } from "../market-dates.js";
+import { todayInMalaysia, daysUntil, daysText } from "../market-dates.js";
 
 const markets = Array.from(document.querySelectorAll("[data-market-deadlines]"));
 const programmes = document.querySelectorAll("[data-programme-deadline]");
 const earlyBird = document.getElementById("farmers-early-bird");
-
-function daysUntil(time, today) {
-  return (Date.parse(time.dateTime) - today) / dayInMilliseconds;
-}
-
-function daysText(days, suffix) {
-  return `${days} ${days === 1 ? "day" : "days"} ${suffix}`;
-}
 
 function updateDeadlines() {
   const today = todayInMalaysia();
@@ -48,7 +40,7 @@ function updateDeadlines() {
     }
   }
 
-  const earlyBirdDays = daysUntil(earlyBird.querySelector("time"), today);
+  const earlyBirdDays = daysUntil(earlyBird.querySelector("[data-early-bird-cutoff]"), today);
   const earlyBirdTitle = earlyBird.querySelector("[data-early-bird-title]");
   const earlyBirdCountdown = earlyBird.querySelector("[data-early-bird-countdown]");
   earlyBird.dataset.ended = earlyBirdDays < 0;
