@@ -142,7 +142,7 @@ def build(lang):
     weekend_route = next(route for route in DATA["recruitment"] if route["id"] == "weekend-market")
     application = weekend_route["application"]
     apply_label = (
-        t("Apply for a weekend stall", "申請週末市集攤位") if application else
+        t("Apply now", "立即申請") if application else
         t("Enquire", "洽詢")
     )
     market_application = external(

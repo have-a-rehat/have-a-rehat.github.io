@@ -39,7 +39,9 @@ function updateDeadlines() {
 
   for (const programme of programmes) {
     const cutoff = programme.querySelector("[data-programme-cutoff]");
-    const ended = Date.parse(cutoff.dateTime) < today;
+    const ended = daysUntil(cutoff, today) < 0;
+    programme.dataset.closed = ended;
+    cutoff.closest(".programme-application-note").hidden = ended;
     programme.querySelector("[data-programme-closed]").hidden = !ended;
     for (const application of programme.querySelectorAll("[data-programme-application]")) {
       application.hidden = ended;
