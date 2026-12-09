@@ -1,5 +1,7 @@
 import { todayInMalaysia, readMarketEvents, dateRange, dayInMilliseconds } from "./market-dates.js";
 
+import { loadRecruitmentHighlights } from "./home-recruitment.js";
+
 const upcoming = document.getElementById("home-next-market");
 const visitURL = new URL(upcoming.getAttribute("href"), location.href);
 const bar = document.getElementById("home-market-bar");
@@ -50,14 +52,15 @@ function updateCountdown(prefix, link, event, days) {
     days === 0 ? "Today" : `${days} ${days === 1 ? "day" : "days"} to go`;
 }
 
-async function loadMarketCountdown() {
+async function readSchedule() {
   const response = await fetch(visitURL);
-  if (!response.ok) return;
+  if (!response.ok) return [];
   const page = new DOMParser().parseFromString(await response.text(), "text/html");
   const timeline = page.getElementById("visit-timeline");
-  if (!timeline) return;
-  const events = readMarketEvents(timeline);
+  return timeline ? readMarketEvents(timeline) : [];
+}
 
+function showMarketCountdown(events) {
   function render() {
     const today = todayInMalaysia();
     const event = events.find(item => item.end >= today);
@@ -86,6 +89,8 @@ async function loadMarketCountdown() {
   setInterval(render, 60_000);
 }
 
-loadMarketCountdown().catch(() => {
-  // The normal Plan a Visit link stays available if the schedule cannot load.
+const schedule = readSchedule().catch(() => []);
+schedule.then(showMarketCountdown);
+loadRecruitmentHighlights(schedule).catch(() => {
+  // The regular recruitment link stays available if the deadline data cannot load.
 });
