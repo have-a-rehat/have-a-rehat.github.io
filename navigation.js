@@ -29,6 +29,7 @@ const siteHeader = document.querySelector(".site-mast");
 
 if (siteHeader) {
   const root = document.documentElement;
+  const wideLayout = matchMedia("(min-width: 1024px)");
   let lastScroll = Math.max(0, window.scrollY);
   let scheduled = false;
 
@@ -44,7 +45,7 @@ if (siteHeader) {
     const focused = siteHeader.contains(active) &&
       (!CSS.supports("selector(:focus-visible)") || active.matches(":focus-visible"));
 
-    if (scroll <= siteHeader.offsetHeight + marketOffset || navigationMenu?.open || focused) {
+    if (wideLayout.matches || scroll <= siteHeader.offsetHeight + marketOffset || navigationMenu?.open || focused) {
       siteHeader.classList.remove("site-mast-hidden");
     } else if (Math.abs(scroll - lastScroll) >= 8) {
       siteHeader.classList.toggle("site-mast-hidden", scroll > lastScroll);
@@ -61,7 +62,14 @@ if (siteHeader) {
     }
   }, { passive: true });
 
-  measureHeader();
-  addEventListener("resize", measureHeader);
+  function updateLayout() {
+    measureHeader();
+    if (wideLayout.matches && navigationMenu) navigationMenu.open = false;
+    syncHeader();
+  }
+
+  updateLayout();
+  addEventListener("resize", updateLayout);
+  wideLayout.addEventListener?.("change", updateLayout);
   if ("ResizeObserver" in window) new ResizeObserver(measureHeader).observe(siteHeader);
 }
