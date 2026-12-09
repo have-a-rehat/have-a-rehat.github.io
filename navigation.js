@@ -54,31 +54,18 @@ function setContextualReturnLink() {
 
 setContextualReturnLink();
 
-const homeNav = document.querySelector(".home-nav");
+const homeMenu = document.querySelector(".home-nav details");
 
-if (homeNav) {
-  const dropdowns = Array.from(homeNav.querySelectorAll("details"));
-
-  for (const dropdown of dropdowns) {
-    dropdown.addEventListener("toggle", () => {
-      if (!dropdown.open) return;
-      for (const other of dropdowns) {
-        if (other !== dropdown) other.open = false;
-      }
-    });
-  }
-
+if (homeMenu) {
   document.addEventListener("click", event => {
-    for (const dropdown of dropdowns) {
-      if (!dropdown.contains(event.target) || event.target.closest("a")) dropdown.open = false;
+    if (homeMenu.open && (!homeMenu.contains(event.target) || event.target.closest("a"))) {
+      homeMenu.open = false;
     }
   });
 
-  homeNav.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-    const dropdown = homeNav.querySelector("details[open]");
-    if (!dropdown) return;
-    dropdown.open = false;
-    dropdown.querySelector("summary").focus();
+  homeMenu.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !homeMenu.open) return;
+    homeMenu.open = false;
+    homeMenu.querySelector("summary").focus();
   });
 }
