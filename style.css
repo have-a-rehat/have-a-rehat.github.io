@@ -407,3 +407,18 @@
 .market-cutoffs .deadline-past time { font-weight: 400; }
 .early-bird-note { background: var(--green); padding: .65rem .8rem; }
 .programme-recruit-link .row-links, .programme-recruit-link .recruit-action { margin-top: .55rem; }
+.recruit-intro .recruit-jump { margin-top: .65rem; }
+.programme-slots { list-style: none; padding: 0; margin: 1rem 0 0; }
+.programme-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem 2rem;
+}
+.programme-slot p { margin-top: .45rem; }
+.programme-slot-time { color: var(--muted); font-weight: 650; }
+.programme-slot .cta { margin-top: .45rem; }
+.programme-slot:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 560px) {
+  .programme-slot { grid-template-columns: 1fr; justify-items: start; }
+}
