@@ -207,15 +207,10 @@
 .visit-title-name::after,
 .visit-event h3 a:not(:has(.visit-title-name))::after,
 #visit-next-link:not(:has(.visit-title-name))::after {
-  content: "";
+  content: var(--icon-chevron-right) / "";
+  font: 400 1em/1 "Flaticon UIcons";
   display: inline-block;
-  width: .38em;
-  height: .38em;
-  margin-inline-start: .45em;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(45deg);
-  vertical-align: .13em;
+  margin-inline-start: .3em;
 }
 
 .visit-calendar { min-width: 0; padding: clamp(.6rem, 3vw, 1.15rem); }
@@ -253,13 +248,10 @@
   text-decoration: none;
 }
 .visit-month-agenda a::after {
-  content: "";
+  content: var(--icon-chevron-right) / "";
+  font: 400 1em/1 "Flaticon UIcons";
   position: absolute;
-  top: .85rem;
+  top: .7rem;
   inset-inline-end: .15rem;
-  width: .38rem;
-  height: .38rem;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(45deg);
+  font-size: .8rem;
 }
