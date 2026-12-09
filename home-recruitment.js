@@ -35,7 +35,6 @@ function renderCard(template, { market, session, earlyBirdDays, today }) {
     const apply = session.applyDays === 0 ? "Applications close today" : daysText(session.applyDays, "to apply");
     timing.querySelector("span").textContent = sessionName + opens;
     timing.querySelector("strong").textContent = apply;
-    if (session.applyDays <= 3) card.dataset.urgent = "true";
   } else {
     timing.hidden = true;
   }
