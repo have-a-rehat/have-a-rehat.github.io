@@ -18,6 +18,14 @@
 <nav class="intent-strip" aria-label="Quick links">
   <a href="plan-a-visit/"><strong>Plan a visit</strong><span>Dates, locations and admission<span class="zh-note" lang="zh-Hant">查日期、地點與入場資訊</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a><a href="book-an-experience/"><strong>Book an experience</strong><span>Find workshops, talks and community events<span class="zh-note" lang="zh-Hant">找工作坊、分享會與社群活動</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a><a href="recruitment/"><strong>Become a vendor</strong><span>Market stalls, consignment and brand partnerships<span class="zh-note" lang="zh-Hant">找市集攤位、寄賣與品牌合作</span></span><span aria-hidden="true" class="intent-arrow">↗</span></a>
 </nav>
+<a class="home-next-market" id="home-next-market" href="plan-a-visit/" hidden>
+  <span class="home-next-detail">
+    <span class="home-next-label" id="home-next-market-label">Next market</span>
+    <strong id="home-next-market-name"></strong>
+    <span id="home-next-market-date"></span>
+  </span>
+  <span class="home-next-days" id="home-next-market-days"></span>
+</a>
 <div class="home-columns">
   <section id="markets" aria-labelledby="market-title">
     <header class="column-head">
@@ -69,7 +77,13 @@
     <a id="new-year-workshop" href="new-year-workshop/"><span>CNY Exclusive New Year Workshop</span><small>Festive crafts and group workshops<span class="zh-note" lang="zh-Hant">親手做件年節小物，把過年的心意帶回家。</span></small></a>
     <a href="farmers-table/"><span>The Farmers’ Table</span><small>Local culture, talks and community gatherings<span class="zh-note" lang="zh-Hant">在一張桌邊聊聊手藝，也聊聊在地的生活。</span></small></a>
   </div>
-  <p class="programme-recruit-link"><a class="cta" href="recruitment/#programme-collaborations">Explore programme opportunities</a></p>
+  <div class="programme-recruit-link">
+    <p>Have a workshop, talk or community event in mind? Tell us what you’d like to make together.<span class="zh-note" lang="zh-Hant">有想一起辦的工作坊、分享會或社群活動？傳訊息聊聊你的想法。</span></p>
+    <div class="row-links">
+      <a class="cta" href="https://ig.me/m/have_a._.rehat" target="_blank" rel="noopener noreferrer">Message us on Instagram</a>
+      <a class="cta" href="recruitment/#programme-collaborations">Explore programme opportunities</a>
+    </div>
+  </div>
 </section>
 <section class="section" id="directory">
   <div class="section-head"><h2>Curated Directory</h2><p>Discover brands, shop the edit, visit exhibitions and make something together.<span class="zh-note" lang="zh-Hant">沿著你喜歡的事逛下去，看看是誰做的、怎麼做的。</span></p></div>
@@ -107,4 +121,5 @@
 </section></main>
 <footer class="frame footer"><div>HAVE A REHAT · Lil 7 Lifestyle Concept Store</div><div class="row-links"><a href="./#archive">Event archive</a><a href="https://portaly.cc/havearehat" target="_blank" rel="noopener noreferrer">Portaly</a><a href="https://portaly.cc/en/havearehat/pages/about" target="_blank" rel="noopener noreferrer">About</a></div></footer>
 <script src="navigation.js"></script>
+<script type="module" src="home-markets.js"></script>
 </body></html>

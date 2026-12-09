@@ -386,3 +386,38 @@
 }
 
 .market-card .zh-note { color: inherit; }
+
+.home-next-market {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.home-next-market[hidden] { display: none; }
+.home-next-detail { display: grid; gap: .2rem; }
+.home-next-detail strong { font-size: clamp(1.15rem, 3vw, 1.8rem); line-height: 1.2; }
+.home-next-market:hover strong { text-decoration: underline; text-underline-offset: .15em; }
+.home-next-label, #home-next-market-date { font-size: .86rem; }
+.home-next-days { font-size: clamp(1rem, 2.6vw, 1.45rem); font-weight: 700; }
+
+.market-deadlines { margin-top: .9rem; }
+.market-deadline { border-top: 1px solid var(--line); padding: 1rem 0; }
+.market-deadline-heading { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; }
+.market-deadline-heading h3 { font-size: 1.1rem; }
+.market-deadline-heading a { text-underline-offset: .2em; }
+.market-deadline > p { margin-top: .45rem; }
+.cutoff-title { font-size: .86rem; font-weight: 700; }
+.market-cutoffs { margin: .65rem 0 0; list-style: none; padding: 0; }
+.market-cutoffs li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1rem; }
+.market-cutoffs time { font-weight: 700; }
+.market-cutoffs .deadline-past { color: var(--muted); }
+.market-cutoffs .deadline-past time { font-weight: 400; }
+.early-bird-note { background: var(--green); padding: .65rem .8rem; }
+.programme-recruit-link .row-links, .programme-recruit-link .recruit-action { margin-top: .55rem; }

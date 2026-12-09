@@ -1,17 +1,8 @@
-const dayInMilliseconds = 86400000;
-const marketDate = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Kuala_Lumpur",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit"
-});
+import { dayInMilliseconds, todayInMalaysia, readMarketEvents, dateRange, longDate } from "../market-dates.js";
+
 const monthName = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC", month: "long", year: "numeric"
 });
-const longDate = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "UTC", day: "numeric", month: "long", year: "numeric"
-});
-
 const timeline = document.getElementById("visit-timeline");
 const calendar = document.getElementById("visit-calendar");
 const listButton = document.getElementById("visit-list-button");
@@ -22,29 +13,11 @@ const monthTitle = document.getElementById("visit-month");
 const monthDays = document.getElementById("visit-month-days");
 const monthAgenda = document.getElementById("visit-month-agenda");
 const countdown = document.getElementById("visit-countdown");
-const events = Array.from(timeline.querySelectorAll(".visit-row"), row => {
-  const heading = row.querySelector("h3 a");
-  return {
-    row,
-    heading,
-    start: Date.parse(row.dataset.start),
-    end: Date.parse(row.dataset.end),
-    title: (heading.querySelector(".visit-title-name") || heading).textContent.trim()
-  };
-});
-
-function todayInMalaysia() {
-  const parts = Object.fromEntries(marketDate.formatToParts().map(({ type, value }) => [type, value]));
-  return Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
-}
+const events = readMarketEvents(timeline);
 
 function firstOfMonth(day) {
   const date = new Date(day);
   return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1);
-}
-
-function dateRange(event) {
-  return longDate.formatRange(event.start, event.end);
 }
 
 const firstMonth = firstOfMonth(events[0].start);
