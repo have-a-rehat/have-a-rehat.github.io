@@ -107,7 +107,7 @@ def build(lang):
     for path, theme, mark, name, sub in [
         ("xmas-market/", "xmas", "✳", "Xmas Market", t("Christmas market", "聖誕市集")),
         ("new-years-eve-market/", "nye", "◐", "New Year’s Eve Market", t("New Year’s Eve market", "跨年市集")),
-        ("sireh-market/", "sireh", "❋", "Sireh Market", "The Farmers’ Market"),
+        ("sireh-market/", "sireh", "❋", "The Farmers’ Market", "A Little Closer to Nature"),
     ]:
         if en:
             path += "en/"
