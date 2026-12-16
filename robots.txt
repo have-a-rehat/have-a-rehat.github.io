@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://have-a-rehat.github.io/sitemap.xml

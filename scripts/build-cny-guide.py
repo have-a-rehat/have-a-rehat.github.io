@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "cny-market"
+GUIDE_URL = "https://have-a-rehat.github.io/cny-market/"
 DATA = json.loads((GUIDE / "content.json").read_text(encoding="utf-8"))
 
 
@@ -220,9 +221,11 @@ def build(lang):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{t("CNY Market — New Year, New Yang", "新春市集｜過年，就該這羊！")} | HAVE A REHAT</title>
-  <link rel="alternate" hreflang="en" href="{local}en/" />
-  <link rel="alternate" hreflang="zh-Hant" href="{local or "./"}" />
+  <title>{t("Chinese New Year Market in Iskandar Puteri | Have A Rehat", "Sunway Puteri Hills 新春市集｜Have A Rehat")}</title>
+  <meta name="description" content="{t("Explore the planned Chinese New Year weekend markets at Sunway Puteri Hills, with local makers, festive gifts, fashion and food.", "探索 Sunway Puteri Hills 規劃中的新春週末市集，看看本地創作、年禮、新衣與年節美食。")}">
+  <link rel="canonical" href="{GUIDE_URL}{'en/' if en else ''}">
+  <link rel="alternate" hreflang="en" href="{GUIDE_URL}en/" />
+  <link rel="alternate" hreflang="zh-Hant" href="{GUIDE_URL}" />
   <link rel="icon" href="{prefix}favicon.ico" sizes="any">
   <link rel="stylesheet" href="{prefix}style.css">
   <link rel="stylesheet" href="{local}guide.css">
