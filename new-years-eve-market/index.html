@@ -62,6 +62,7 @@
 @media (hover:hover) { .photo:not(.dismissed):hover .info {opacity:1} }
 @media(max-width:960px) {#event-highlights .photos {grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.photo .info{transition:opacity .18s}}
+.photo img[src$="mirror-keychain.webp"] {object-position:center 82%}
 </style>
 </head>
 <body class="detail-page">
@@ -131,31 +132,36 @@
 <section class="section project-section" id="event-details"><h2>活動詳情</h2><div><dl class="detail-facts"><div><dt class="fact-icon-label"><span class="ui-icon ui-icon-date" aria-hidden="true"></span><span class="icon-label">日期</span></dt><dd>31 December 2026</dd></div><div><dt class="fact-icon-label"><span class="ui-icon ui-icon-time" aria-hidden="true"></span><span class="icon-label">時間</span></dt><dd>5pm–12am</dd></div><div><dt class="fact-icon-label"><span class="ui-icon ui-icon-location" aria-hidden="true"></span><span class="icon-label">地點</span></dt><dd>Sunway Puteri Hills</dd></div><div><dt>入場</dt><dd>免費</dd></div></dl></div></section>
 <section class="section project-section" id="event-highlights">
   <h2>活動亮點</h2>
-  <div class="photos">
-    <button type="button" class="photo" aria-pressed="false">
-      <img src="./clarinet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="海邊舞台上的黃昏單簧管演奏">
-      <span class="info"><small>ON AIR by the Sea</small><strong>跨年演出</strong><span>黃昏時分，在海邊聽一場單簧管合奏。</span></span>
-    </button>
-    <button type="button" class="photo" aria-pressed="false">
-      <img src="./song.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="觀眾在舞台前參與點歌">
-      <span class="info"><small>ON AIR by the Sea</small><strong>跨年演出</strong><span>掃碼點歌，把想說的話送給在場的朋友。</span></span>
-    </button>
-    <button type="button" class="photo" aria-pressed="false">
-      <img src="./fireworks.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="海岸夜市上空綻放的煙火">
-      <span class="info"><small>ON AIR by the Sea</small><strong>煙花秀</strong><span>從海岸市集抬頭，看煙花照亮夜空。</span></span>
-    </button>
-    <button type="button" class="photo" aria-pressed="false">
-      <img src="./countdown.webp" width="1600" height="900" loading="lazy" decoding="async" alt="觀眾在舞台旁欣賞倒數煙火">
-      <span class="info"><small>ON AIR by the Sea</small><strong>煙花秀</strong><span>在舞台前一起倒數，迎接新年的第一場煙花。</span></span>
-    </button>
-    <button type="button" class="photo" aria-pressed="false">
-      <img src="./coastal.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="顧客在燈串下挑選市集商品">
-      <span class="info"><small>ON AIR by the Sea</small><strong>跨年市集</strong><span>沿著燈串逛攤位，尋找手作小物與生活選品。</span></span>
-    </button>
-    <button type="button" class="photo" aria-pressed="false">
-      <img src="./photospot.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="兩人坐在海邊長椅上，身後是煙火與晚霞">
-      <span class="info"><small>ON AIR by the Sea</small><strong>拍照打卡點</strong><span>在海邊長椅上，和朋友拍下跨年合照。</span></span>
-    </button>
+  <div>
+    <h3>迎接 2027 前的最後一首歌</h3>
+    <p>如果要為 2026 年選一首片尾曲，你會把它送給誰？</p>
+    <p>Sunway Puteri Hills 的 The View Point（Reef Seafood Restaurant 後方）</p>
+    <div class="photos">
+      <button type="button" class="photo" aria-pressed="false">
+        <img src="./coastal.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="顧客在燈串下挑選市集商品">
+        <span class="info"><small>ON AIR by the Sea</small><strong>日落精選市集</strong><span>逛逛特色小物，嚐嚐市集美食與飲品。</span></span>
+      </button>
+      <button type="button" class="photo" aria-pressed="false">
+        <img src="./clarinet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="海邊舞台上的黃昏單簧管演奏">
+        <span class="info"><small>ON AIR by the Sea</small><strong>海邊現場音樂</strong><span>從不插電演出、薩克斯風與單簧管，到現場樂團演奏。</span></span>
+      </button>
+      <button type="button" class="photo" aria-pressed="false">
+        <img src="./song.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="觀眾在舞台前參與點歌">
+        <span class="info"><small>ON AIR by the Sea</small><strong>ON AIR 現場點歌</strong><span>選一首歌，留下一段話。入選的留言將在現場讀出。</span></span>
+      </button>
+      <button type="button" class="photo" aria-pressed="false">
+        <img src="./photospot.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="兩人坐在海邊長椅上，身後是煙火與晚霞">
+        <span class="info"><small>ON AIR by the Sea</small><strong>下一站，2027</strong><span>海邊拍照打卡點與即拍即印相亭。相亭開放時間為傍晚 6 點至凌晨 12:30。</span></span>
+      </button>
+      <button type="button" class="photo" aria-pressed="false">
+        <img src="./mirror-keychain.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="掛在帆布包上的深藍色鏡面鑰匙圈">
+        <span class="info"><small>ON AIR by the Sea</small><strong>You’re ON AIR 鏡面鑰匙圈</strong><span>到即拍即印相亭旁領取鏡面鑰匙圈，送完為止。</span></span>
+      </button>
+      <button type="button" class="photo" aria-pressed="false">
+        <img src="./fireworks.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="海岸夜市上空綻放的煙火">
+        <span class="info"><small>ON AIR by the Sea</small><strong>海邊倒數煙花秀</strong><span>午夜 12 點，一起在海邊倒數看煙花。</span></span>
+      </button>
+    </div>
   </div>
 </section>
 <section class="section project-section" id="vendor-line-up"><h2>參與品牌</h2><div><p class="pending-info">確認參與品牌後將於此公布完整名單。</p></div></section>
