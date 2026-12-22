@@ -72,8 +72,17 @@
 @media(max-width:960px) {#event-highlights .photos {grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.photo .photo-title,.photo .info{transition:opacity .18s}}
 .photo img[src$="mirror-keychain.webp"] {object-position:center 82%}
-#product-highlights .pickup-times {display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:.6rem 0;padding:.8rem;background:#f4eee3;color:#292520;list-style:none;font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums;text-align:center}
-@media(min-width:1100px){#product-highlights .pickup-times {grid-template-columns:repeat(4,1fr)}}
+#product-highlights .pickup-times {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;
+  list-style:none;padding:0;margin:.6rem 0 1rem;font-variant-numeric:tabular-nums;
+}
+#product-highlights .pickup-times li {
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin:0;padding:.8rem 0;border-top:1px solid #d9d6ce;
+}
+.pickup-times span {font-size:.8rem;letter-spacing:.05em;color:#685a49}
+.pickup-times strong {font-size:clamp(1rem,1.45vw,1.16rem);white-space:nowrap}
+@media(max-width:850px){#product-highlights .pickup-times {grid-template-columns:1fr}}
 #programme table {width:100%;border-collapse:collapse;font-size:clamp(.88rem,1.3vw,1rem);line-height:1.5;text-align:left}
 #programme caption {text-align:left;padding-bottom:.8rem;font-weight:600}
 #programme :is(th,td) {padding:.65em .7em;vertical-align:top;border-bottom:1px solid #dedbd4}
@@ -194,7 +203,12 @@
     <article>
       <h3>You're ON AIR mirror keychain</h3>
       <p><strong>晚間領取時段</strong></p>
-      <ul class="pickup-times"><li>7:35–7:45</li><li>8:30–8:40</li><li>9:45–9:55</li><li>11:40–11:45</li></ul>
+      <ul class="pickup-times">
+        <li><span>第 1 輪</span><strong>7:35–7:45</strong></li>
+        <li><span>第 2 輪</span><strong>8:30–8:40</strong></li>
+        <li><span>第 3 輪</span><strong>9:45–9:55</strong></li>
+        <li><span>第 4 輪</span><strong>11:40–11:45</strong></li>
+      </ul>
       <p>四個時段合計 500 個鏡面鑰匙圈，送完為止。</p>
       <figure class="event-kv">
         <img src="./mirror-keychain.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="掛在帆布包上的深藍色鏡面鑰匙圈">
