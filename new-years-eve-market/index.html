@@ -53,7 +53,7 @@
 #event-highlights .photos {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
 #event-highlights .photo {position:relative; display:block; padding:0; margin:0; border:0; width:100%; aspect-ratio:3/2; overflow:hidden; background:#242024; cursor:pointer; font:inherit; color:white; text-align:left}
 .photo img {display:block; width:100%; height:100%; object-fit:cover}
-.photo .info {position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:5% 10% 5% 5%; background:rgba(17,16,22,.82); opacity:0; font-size:clamp(14px,1.15vw,17px); line-height:1.35}
+.photo .info {position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:5% 8%; text-align:center; background:rgba(17,16,22,.82); opacity:0; font-size:clamp(14px,1.15vw,17px); line-height:1.35}
 .photo small {letter-spacing:.08em; color:#ffda92}
 .photo .photo-title {
   position:absolute; inset:auto 0 0; padding:3rem 48px 13px 16px;
@@ -61,7 +61,8 @@
   color:white; font-size:clamp(16px,1.35vw,20px); line-height:1.25;
   text-shadow:0 1px 4px #000; text-wrap:balance;
 }
-.photo .info small {font-size:1.12em; font-weight:700; margin-bottom:.4em}
+.photo .info strong {font-size:1.24em; line-height:1.2; margin-bottom:.4em; text-wrap:balance}
+.photo .info small {font-size:.88em; font-weight:700; margin-bottom:.4em}
 .photo[aria-pressed=true] .photo-title {opacity:0}
 @media (hover:hover) { .photo:not(.dismissed):hover .photo-title {opacity:0} }
 .photo::after {content:'+'; position:absolute; right:10px; bottom:10px; border-radius:50%; background:#141414b8; width:26px; line-height:26px; text-align:center; font-size:20px}
@@ -147,32 +148,32 @@
       <button type="button" class="photo" aria-pressed="false">
         <img src="./fireworks.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="海岸夜市上空綻放的煙火">
         <strong class="photo-title">海邊倒數煙花秀</strong>
-        <span class="info"><small>ON AIR by the Sea</small><span>午夜 12 點，一起在海邊倒數看煙花。</span></span>
+        <span class="info"><small>ON AIR by the Sea</small><strong aria-hidden="true">海邊倒數煙花秀</strong><span>午夜 12 點，一起在海邊倒數看煙花。</span></span>
       </button>
       <button type="button" class="photo" aria-pressed="false">
         <img src="./coastal.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="顧客在燈串下挑選市集商品">
         <strong class="photo-title">日落精選市集</strong>
-        <span class="info"><small>ON AIR by the Sea</small><span>逛逛特色小物，嚐嚐市集美食與飲品。</span></span>
+        <span class="info"><small>ON AIR by the Sea</small><strong aria-hidden="true">日落精選市集</strong><span>逛逛特色小物，嚐嚐市集美食與飲品。</span></span>
       </button>
       <button type="button" class="photo" aria-pressed="false">
         <img src="./clarinet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="海邊舞台上的黃昏單簧管演奏">
         <strong class="photo-title">海邊現場音樂</strong>
-        <span class="info"><small>ON AIR by the Sea</small><span>從不插電演出、薩克斯風與單簧管，到現場樂團演奏。</span></span>
+        <span class="info"><small>ON AIR by the Sea</small><strong aria-hidden="true">海邊現場音樂</strong><span>從不插電演出、薩克斯風與單簧管，到現場樂團演奏。</span></span>
       </button>
       <button type="button" class="photo" aria-pressed="false">
         <img src="./song.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="觀眾在舞台前參與點歌">
         <strong class="photo-title">ON AIR 現場點歌</strong>
-        <span class="info"><small>ON AIR by the Sea</small><span>選一首歌，留下一段話。入選的留言將在現場讀出。</span></span>
+        <span class="info"><small>ON AIR by the Sea</small><strong aria-hidden="true">ON AIR 現場點歌</strong><span>選一首歌，留下一段話。入選的留言將在現場讀出。</span></span>
       </button>
       <button type="button" class="photo" aria-pressed="false">
         <img src="./photospot.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="兩人坐在海邊長椅上，身後是煙火與晚霞">
         <strong class="photo-title">下一站，2027</strong>
-        <span class="info"><small>ON AIR by the Sea</small><span>海邊拍照打卡點與即拍即印相亭。相亭開放時間為傍晚 6 點至凌晨 12:30。</span></span>
+        <span class="info"><small>ON AIR by the Sea</small><strong aria-hidden="true">下一站，2027</strong><span>海邊拍照打卡點與即拍即印相亭。相亭開放時間為傍晚 6 點至凌晨 12:30。</span></span>
       </button>
       <button type="button" class="photo" aria-pressed="false">
         <img src="./mirror-keychain.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="掛在帆布包上的深藍色鏡面鑰匙圈">
         <strong class="photo-title">You’re ON AIR 鏡面鑰匙圈</strong>
-        <span class="info"><small>ON AIR by the Sea</small><span>到即拍即印相亭旁領取鏡面鑰匙圈，送完為止。</span></span>
+        <span class="info"><small>ON AIR by the Sea</small><strong aria-hidden="true">You’re ON AIR 鏡面鑰匙圈</strong><span>到即拍即印相亭旁領取鏡面鑰匙圈，送完為止。</span></span>
       </button>
     </div>
   </div>
