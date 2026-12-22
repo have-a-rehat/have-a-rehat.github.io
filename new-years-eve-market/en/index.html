@@ -49,6 +49,20 @@
 </script>
 <link rel="stylesheet" href="../../style.css">
 <link rel="icon" href="../../favicon.ico" sizes="any">
+<style>
+#event-highlights .photos {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+#event-highlights .photo {position:relative; display:block; padding:0; margin:0; border:0; width:100%; aspect-ratio:3/2; overflow:hidden; background:#242024; cursor:pointer; font:inherit; color:white; text-align:left}
+.photo img {display:block; width:100%; height:100%; object-fit:cover}
+.photo .info {position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:5% 10% 5% 5%; background:rgba(17,16,22,.82); opacity:0; font-size:clamp(14px,1.15vw,17px); line-height:1.35}
+.photo small {letter-spacing:.08em; color:#ffda92}
+.photo strong {font-size:1.18em; margin:.35em 0}
+.photo::after {content:'+'; position:absolute; right:10px; bottom:10px; border-radius:50%; background:#141414b8; width:26px; line-height:26px; text-align:center; font-size:20px}
+.photo[aria-pressed=true]::after {content:'−'}
+.photo[aria-pressed=true] .info {opacity:1}
+@media (hover:hover) { .photo:not(.dismissed):hover .info {opacity:1} }
+@media(max-width:960px) {#event-highlights .photos {grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.photo .info{transition:opacity .18s}}
+</style>
 </head>
 <body class="detail-page">
 <a class="skip" href="#content">Skip to content</a>
@@ -117,44 +131,31 @@
 <section class="section project-section" id="event-details"><h2>Event Details</h2><div><dl class="detail-facts"><div><dt class="fact-icon-label"><span class="ui-icon ui-icon-date" aria-hidden="true"></span><span class="icon-label">Dates</span></dt><dd>31 December 2026</dd></div><div><dt class="fact-icon-label"><span class="ui-icon ui-icon-time" aria-hidden="true"></span><span class="icon-label">Hours</span></dt><dd>5pm–12am</dd></div><div><dt class="fact-icon-label"><span class="ui-icon ui-icon-location" aria-hidden="true"></span><span class="icon-label">Venue</span></dt><dd>Sunway Puteri Hills</dd></div><div><dt>Admission</dt><dd>Free</dd></div></dl></div></section>
 <section class="section project-section" id="event-highlights">
   <h2>Event Highlights</h2>
-  <div>
-    <article>
-      <h3>New Year’s Eve Performance</h3>
-      <p>Enjoy live music and a festive atmosphere as we spend the last moments of the year together and welcome the new one.</p>
-      <figure class="event-kv">
-        <img src="../clarinet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Twilight clarinet concert on the seaside stage">
-      </figure>
-      <figure class="event-kv">
-        <img src="../song.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Song requests at the seaside stage">
-      </figure>
-    </article>
-    <article>
-      <h3>Fireworks Show</h3>
-      <p>Count down together as fireworks light up the night sky, bringing the year to a close and welcoming the next.</p>
-      <figure class="event-kv">
-        <img src="../fireworks.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Fireworks above the coastal night market">
-      </figure>
-      <figure class="event-kv">
-        <img src="../countdown.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Countdown fireworks beside the stage">
-      </figure>
-    </article>
-    <article>
-      <h3>New Year’s Eve Market</h3>
-      <p>Discover distinctive brands, handmade creations and thoughtfully selected lifestyle goods as you enjoy the last market of the year.</p>
-      <figure class="event-kv">
-        <img src="../../images/nye-market.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="The New Year’s Eve Market">
-      </figure>
-      <figure class="event-kv">
-        <img src="../coastal.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Visitors browsing a market stall under string lights">
-      </figure>
-    </article>
-    <article>
-      <h3>Photospot</h3>
-      <p>Take a seat on the seaside bench and snap one last photo together before the new year.</p>
-      <figure class="event-kv">
-        <img src="../photospot.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Two people on a seaside bench with fireworks in the twilight sky">
-      </figure>
-    </article>
+  <div class="photos">
+    <button type="button" class="photo" aria-pressed="false">
+      <img src="../clarinet.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Twilight clarinet concert on the seaside stage">
+      <span class="info"><small>ON AIR by the Sea</small><strong>New Year’s Eve Performance</strong><span>Hear the clarinet ensemble play by the sea at sunset.</span></span>
+    </button>
+    <button type="button" class="photo" aria-pressed="false">
+      <img src="../song.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Song requests at the seaside stage">
+      <span class="info"><small>ON AIR by the Sea</small><strong>New Year’s Eve Performance</strong><span>Scan the QR code to request a song for a friend.</span></span>
+    </button>
+    <button type="button" class="photo" aria-pressed="false">
+      <img src="../fireworks.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="Fireworks above the coastal night market">
+      <span class="info"><small>ON AIR by the Sea</small><strong>Fireworks Show</strong><span>Look up from the market stalls for fireworks over the coast.</span></span>
+    </button>
+    <button type="button" class="photo" aria-pressed="false">
+      <img src="../countdown.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Countdown fireworks beside the stage">
+      <span class="info"><small>ON AIR by the Sea</small><strong>Fireworks Show</strong><span>Count down by the stage as the sky lights up at midnight.</span></span>
+    </button>
+    <button type="button" class="photo" aria-pressed="false">
+      <img src="../coastal.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Visitors browsing a market stall under string lights">
+      <span class="info"><small>ON AIR by the Sea</small><strong>New Year’s Eve Market</strong><span>Browse handmade gifts and local finds under the string lights.</span></span>
+    </button>
+    <button type="button" class="photo" aria-pressed="false">
+      <img src="../photospot.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Two people on a seaside bench with fireworks in the twilight sky">
+      <span class="info"><small>ON AIR by the Sea</small><strong>Photospot</strong><span>Take a New Year’s Eve photo together on the seaside bench.</span></span>
+    </button>
   </div>
 </section>
 <section class="section project-section" id="vendor-line-up"><h2>Vendor Line-up</h2><div><p class="pending-info">Participating brands will be announced once confirmed.</p></div></section>
@@ -208,4 +209,17 @@
 </footer>
 <script src="../../navigation.js"></script>
 <script src="../../cny-market/guide.js"></script>
+<script>
+document.querySelectorAll('#event-highlights .photo').forEach(card => {
+  function toggle(open) {
+    card.setAttribute('aria-pressed', String(open));
+    card.classList.toggle('dismissed', !open);
+  }
+  card.addEventListener('click', () => toggle(card.getAttribute('aria-pressed') !== 'true'));
+  card.addEventListener('pointerleave', () => card.classList.remove('dismissed'));
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Escape') toggle(false);
+  });
+});
+</script>
 </body></html>
