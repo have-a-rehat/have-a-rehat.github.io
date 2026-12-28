@@ -92,6 +92,18 @@
 #programme .pickup {background:#f6f2e6;color:#58441d}
 #programme .midnight {background:#e9eff8;color:#243653;font-weight:700}
 #programme .note {font-size:.9rem;margin-top:.75rem}
+#vendor-line-up .boot-label {
+  position:absolute;
+  z-index:1;
+  top:.5rem;
+  left:.5rem;
+  background:#ffda79;
+  color:#192b23;
+  padding:0 .65rem;
+  border-radius:1rem;
+  font:700 .75rem/1.65rem system-ui,sans-serif;
+  box-shadow:0 1px 5px #0003;
+}
 </style>
 <style>
 #vendor-line-up .vendor-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%, 11.75rem),1fr))}
@@ -388,7 +400,8 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="meenom">
+      <summary class="vendor-cover" aria-label="meenom, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/meenom.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
@@ -400,7 +413,8 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Cream &amp; Salt">
+      <summary class="vendor-cover" aria-label="Cream &amp; Salt, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/cream-salt.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
@@ -412,7 +426,8 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Growing Sideways">
+      <summary class="vendor-cover" aria-label="Growing Sideways, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/growing-sideways.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
@@ -424,7 +439,8 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Louisa&#x27;s Closet">
+      <summary class="vendor-cover" aria-label="Louisa&#x27;s Closet, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/louisa.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
@@ -436,7 +452,8 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Jom shopping">
+      <summary class="vendor-cover" aria-label="Jom shopping, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/jom.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
@@ -448,7 +465,8 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Mare by Syaf">
+      <summary class="vendor-cover" aria-label="Mare by Syaf, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/mare.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
@@ -460,7 +478,8 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Pre loved by ALIYS/ AMIRUL IYSKANDAR">
+      <summary class="vendor-cover" aria-label="Pre loved by ALIYS/ AMIRUL IYSKANDAR, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/aliys.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
@@ -484,13 +503,26 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="3DReka">
+      <summary class="vendor-cover" aria-label="3DReka, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="../vendors/3dreka.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
       <div class="vendor-card-copy">
         <h3>3DReka</h3>
         <p>3D Printed Merchandise</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card" id="yiyi">
+      <summary class="vendor-cover" aria-label="一.一 饮吧">
+        <img src="../vendors/yiyi.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>一.一 饮吧</h3>
+        <p>☁️ A little sip, a little joy.<br>Matcha • Hojicha • Coffee • More<br>Made with love, served with joy ♡</p>
       </div>
     </details>
   </li>
