@@ -92,6 +92,18 @@
 #programme .pickup {background:#f6f2e6;color:#58441d}
 #programme .midnight {background:#e9eff8;color:#243653;font-weight:700}
 #programme .note {font-size:.9rem;margin-top:.75rem}
+#vendor-line-up .boot-label {
+  position:absolute;
+  z-index:1;
+  top:.5rem;
+  left:.5rem;
+  background:#ffda79;
+  color:#192b23;
+  padding:0 .65rem;
+  border-radius:1rem;
+  font:700 .75rem/1.65rem system-ui,sans-serif;
+  box-shadow:0 1px 5px #0003;
+}
 </style>
 <style>
 #vendor-line-up .vendor-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%, 11.75rem),1fr))}
@@ -388,90 +400,6 @@
   </li>
   <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="meenom">
-        <img src="vendors/meenom.webp" loading="lazy" decoding="async" alt="">
-        <span class="vendor-card-indicator" aria-hidden="true"></span>
-      </summary>
-      <div class="vendor-card-copy">
-        <h3>meenom</h3>
-        <p>莫希托氣泡飲與香橙賓治。</p>
-      </div>
-    </details>
-  </li>
-  <li>
-    <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Cream &amp; Salt">
-        <img src="vendors/cream-salt.webp" loading="lazy" decoding="async" alt="">
-        <span class="vendor-card-indicator" aria-hidden="true"></span>
-      </summary>
-      <div class="vendor-card-copy">
-        <h3>Cream &amp; Salt</h3>
-        <p>甜一點、鹹一點，總有一款滿足你的味蕾。</p>
-      </div>
-    </details>
-  </li>
-  <li>
-    <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Growing Sideways">
-        <img src="vendors/growing-sideways.webp" loading="lazy" decoding="async" alt="">
-        <span class="vendor-card-indicator" aria-hidden="true"></span>
-      </summary>
-      <div class="vendor-card-copy">
-        <h3>Growing Sideways</h3>
-        <p>植物、舊物改造與獨一無二的升級再造作品。</p>
-      </div>
-    </details>
-  </li>
-  <li>
-    <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Louisa&#x27;s Closet">
-        <img src="vendors/louisa.webp" loading="lazy" decoding="async" alt="">
-        <span class="vendor-card-indicator" aria-hidden="true"></span>
-      </summary>
-      <div class="vendor-card-copy">
-        <h3>Louisa&#x27;s Closet</h3>
-        <p>從優雅洋裝到日常穿搭，精選平價二手女裝，讓美衣再獲新生。</p>
-      </div>
-    </details>
-  </li>
-  <li>
-    <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Jom shopping">
-        <img src="vendors/jom.webp" loading="lazy" decoding="async" alt="">
-        <span class="vendor-card-indicator" aria-hidden="true"></span>
-      </summary>
-      <div class="vendor-card-copy">
-        <h3>Jom shopping</h3>
-        <p>二手好物。</p>
-      </div>
-    </details>
-  </li>
-  <li>
-    <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Mare by Syaf">
-        <img src="vendors/mare.webp" loading="lazy" decoding="async" alt="">
-        <span class="vendor-card-indicator" aria-hidden="true"></span>
-      </summary>
-      <div class="vendor-card-copy">
-        <h3>Mare by Syaf</h3>
-        <p>自製 Cheesekut，層層香滑，口味豐富，每一口都是幸福。</p>
-      </div>
-    </details>
-  </li>
-  <li>
-    <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="Pre loved by ALIYS/ AMIRUL IYSKANDAR">
-        <img src="vendors/aliys.webp" loading="lazy" decoding="async" alt="">
-        <span class="vendor-card-indicator" aria-hidden="true"></span>
-      </summary>
-      <div class="vendor-card-copy">
-        <h3>Pre loved by ALIYS/ AMIRUL IYSKANDAR</h3>
-        <p>二手服飾與手提包。</p>
-      </div>
-    </details>
-  </li>
-  <li>
-    <details class="vendor-card">
       <summary class="vendor-cover" aria-label="TasteBuds">
         <img src="vendors/tastebuds.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
@@ -483,8 +411,112 @@
     </details>
   </li>
   <li>
+    <details class="vendor-card" id="yiyi">
+      <summary class="vendor-cover" aria-label="一.一 饮吧">
+        <img src="vendors/yiyi.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>一.一 饮吧</h3>
+        <p>☁️ 啜一小口，享一點快樂。<br>抹茶 • 焙茶 • 咖啡 • 更多飲品<br>用愛調製，帶著喜悅送上 ♡</p>
+      </div>
+    </details>
+  </li>
+  <li>
     <details class="vendor-card">
-      <summary class="vendor-cover" aria-label="3DReka">
+      <summary class="vendor-cover" aria-label="meenom, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
+        <img src="vendors/meenom.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>meenom</h3>
+        <p>莫希托氣泡飲與香橙賓治。</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card">
+      <summary class="vendor-cover" aria-label="Cream &amp; Salt, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
+        <img src="vendors/cream-salt.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>Cream &amp; Salt</h3>
+        <p>甜一點、鹹一點，總有一款滿足你的味蕾。</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card">
+      <summary class="vendor-cover" aria-label="Growing Sideways, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
+        <img src="vendors/growing-sideways.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>Growing Sideways</h3>
+        <p>植物、舊物改造與獨一無二的升級再造作品。</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card">
+      <summary class="vendor-cover" aria-label="Louisa&#x27;s Closet, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
+        <img src="vendors/louisa.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>Louisa&#x27;s Closet</h3>
+        <p>從優雅洋裝到日常穿搭，精選平價二手女裝，讓美衣再獲新生。</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card">
+      <summary class="vendor-cover" aria-label="Jom shopping, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
+        <img src="vendors/jom.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>Jom shopping</h3>
+        <p>二手好物。</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card">
+      <summary class="vendor-cover" aria-label="Mare by Syaf, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
+        <img src="vendors/mare.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>Mare by Syaf</h3>
+        <p>自製 Cheesekut，層層香滑，口味豐富，每一口都是幸福。</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card">
+      <summary class="vendor-cover" aria-label="Pre loved by ALIYS/ AMIRUL IYSKANDAR, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
+        <img src="vendors/aliys.webp" loading="lazy" decoding="async" alt="">
+        <span class="vendor-card-indicator" aria-hidden="true"></span>
+      </summary>
+      <div class="vendor-card-copy">
+        <h3>Pre loved by ALIYS/ AMIRUL IYSKANDAR</h3>
+        <p>二手服飾與手提包。</p>
+      </div>
+    </details>
+  </li>
+  <li>
+    <details class="vendor-card">
+      <summary class="vendor-cover" aria-label="3DReka, Car Boot Market">
+        <span class="boot-label">Car Boot Market</span>
         <img src="vendors/3dreka.webp" loading="lazy" decoding="async" alt="">
         <span class="vendor-card-indicator" aria-hidden="true"></span>
       </summary>
