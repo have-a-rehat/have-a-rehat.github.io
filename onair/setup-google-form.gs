@@ -30,6 +30,8 @@ function validate_(p) {
     throw new Error('Please confirm the recording and public-reading notice.');
   if (typeof p.id !== 'string' || !/^[a-zA-Z0-9_-]{16,80}$/.test(p.id)) throw new Error('Invalid request ID. Reload and try again.');
   const out = {id:p.id};
+  if (p.device != null && (typeof p.device !== 'string' || !/^[a-f0-9]{32}$/.test(p.device))) throw new Error('Invalid device token.');
+  out.device = p.device || '';
   for (const [key,max] of Object.entries({song:160,artist:120,message:500,from:60,to:60})) {
     const val = p[key] == null ? '' : p[key];
     if (typeof val !== 'string' || val.length>max) throw new Error('Please check the length of your entries.');
@@ -40,24 +42,44 @@ function validate_(p) {
 }
 // Prevent sheet formula injection, including prefixes after control/space characters.
 function safeCell_(s) { return /^[\s\u0000-\u001f]*[=+\-@']/.test(s) ? "'" + s : s; }
+// A server-generated digest binds each receipt to its precise payload. No extra Sheet columns.
+const FIELDS = ['song','artist','message','from','to'];
+const DUP_WINDOW = 10 * 60 * 1000;
+function digest_(clean) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
+    JSON.stringify(FIELDS.map(k=>clean[k])), Utilities.Charset.UTF_8)).replace(/=+$/,'');
+}
+function receipt_(id, received, session, clean, duplicate) {
+  return {ok:true,id,received:new Date(received).toISOString(),session,duplicate,
+    content:Object.fromEntries(FIELDS.map(k=>[k,clean[k]]))};
+}
 function submitRequest(p) {
   const received = Date.now();
   const clean = validate_(p);
+  // Legacy clients retain their original IDs; upgraded clients have a device + payload binding.
+  const suffix = clean.device ? '.'+clean.device+'.'+digest_(clean) : '';
+  const storedId = clean.id + suffix;
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const sheet = responseSheet_();
     const last = sheet.getLastRow();
-    const existing = last>1 ? sheet.getRange(2,1,last-1,1).createTextFinder(clean.id).matchEntireCell(true).matchCase(true).findNext() : null;
-    if (existing) {
-      const row = sheet.getRange(existing.getRow(),1,1,3).getValues()[0];
-      return {ok:true,id:clean.id,session:String(row[2])};
-    }
+    const rows = last>1 ? sheet.getRange(2,1,last-1,3).getValues() : [];
+    const exact = rows.find(row=>String(row[0])===storedId);
+    if (exact) return receipt_(storedId,exact[1],String(exact[2]),clean,true);
+    if (clean.device && rows.some(row=>String(row[0]).startsWith(clean.id+'.'+clean.device+'.')))
+      throw new Error('Request ID has already been used with different content.');
+    // Same device + exact payload, within 10 minutes, even across an intermediate cut-off.
+    const duplicate = suffix && rows.slice().reverse().find(row=>{
+      const age=received-new Date(row[1]).getTime();
+      return String(row[0]).endsWith(suffix) && age>=0 && age<=DUP_WINDOW;
+    });
+    if (duplicate) return receipt_(String(duplicate[0]),duplicate[1],String(duplicate[2]),clean,true);
     const allocation = sessionAt_(received);
     if (allocation.state !== 'open') throw new Error(allocation.state==='early'?'Requests open at 10:00 AM MYT on 31 December.':'Requests have closed.');
-    sheet.appendRow([clean.id,new Date(received),allocation.label,...['song','artist','message','from','to'].map(k=>safeCell_(clean[k])),'Agreed',CONSENT_VERSION]);
+    sheet.appendRow([storedId,new Date(received),allocation.label,...FIELDS.map(k=>safeCell_(clean[k])),'Agreed',CONSENT_VERSION]);
     SpreadsheetApp.flush();
-    return {ok:true,id:clean.id,session:allocation.label};
+    return receipt_(storedId,received,allocation.label,clean,false);
   } finally { lock.releaseLock(); }
 }
 function responseSheet_() {

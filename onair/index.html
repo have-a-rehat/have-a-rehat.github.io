@@ -131,6 +131,24 @@
     const actions=$('form-actions'), unavailable=$('form-unavailable'), frame=$('form-frame');
     let formURL=null;
     try { const u=new URL($('request-form').dataset.formUrl); if(u.origin==='https://script.google.com' && /^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)&&!u.username&&!u.password)formURL=u; } catch(_){}
+    // First-party storage bridge for the nested Google form, including browsers that block iframe storage.
+    const STORE='onair-2026-request-v2';
+    function ownFormWindow(source){try{let w=source;for(let i=0;i<6&&w&&w!==window;i++,w=w.parent)if(w===frame.contentWindow)return true;}catch(_){}return false;}
+    window.addEventListener('message',e=>{
+      let u;try{u=new URL(e.origin);}catch(_){return;}
+      if(u.protocol!=='https:'||!(u.hostname==='script.google.com'||/(?:^|[.-])script\.googleusercontent\.com$/.test(u.hostname))||!ownFormWindow(e.source)||e.data?.scope!==STORE)return;
+      const send=(type,data)=>e.source.postMessage({scope:STORE,type,data},e.origin);
+      try{
+        let prior=JSON.parse(localStorage.getItem(STORE)||'null');
+        if(Date.now()>=Date.parse('2027-01-03T00:00:00+08:00')){localStorage.removeItem(STORE);return;}
+        if(e.data.type==='load'){send('load',prior);return;}
+        const x=e.data.data;
+        if(e.data.type==='save'&&x&&/^[a-f0-9]{32}$/.test(x.device||'')&&Number.isFinite(x.updated)&&JSON.stringify(x).length<20000){
+          if(!prior||x.updated>=prior.updated)localStorage.setItem(STORE,JSON.stringify(x));
+          send('ack',null);
+        }
+      }catch(_){}
+    });
     if(formURL){$('open-form').href=formURL.href;frame.src=formURL.href;actions.hidden=false;unavailable.hidden=true;}
     const duration=ms=>{const m=Math.max(0,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+' min';};
     const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};

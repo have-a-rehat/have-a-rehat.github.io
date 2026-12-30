@@ -1,8 +1,8 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const crypto=require('node:crypto');const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 let now=0, records=[],held=false;
 class Clock extends Date{static now(){return now;}}
-const sheet={getLastRow:()=>records.length+1,appendRow:r=>{assert(held);records.push(r)},getRange:(r,c,n,w)=>({createTextFinder:id=>({matchEntireCell:()=>({matchCase:()=>({findNext:()=>{const i=records.findIndex(x=>x[0]===id);return i<0?null:{getRow:()=>i+2}}})})}),getValues:()=>[records[r-2].slice(c-1,c-1+w)]})};
-const ctx=vm.createContext({Date:Clock,PropertiesService:{getScriptProperties:()=>({getProperty:()=> 'mock'})},LockService:{getScriptLock:()=>({waitLock:()=>{assert(!held);held=true},releaseLock:()=>{held=false}})},SpreadsheetApp:{openById:()=>({getName:()=> 'ON AIR by the sea — Song Requests',getSheetByName:()=>sheet}),flush:()=>{}},console});
+const sheet={getLastRow:()=>records.length+1,appendRow:r=>{assert(held);records.push(r)},getRange:(r,c,n,w)=>({createTextFinder:id=>({matchEntireCell:()=>({matchCase:()=>({findNext:()=>{const i=records.findIndex(x=>x[0]===id);return i<0?null:{getRow:()=>i+2}}})})}),getValues:()=>records.slice(r-2,r-2+n).map(row=>row.slice(c-1,c-1+w))})};
+const ctx=vm.createContext({Date:Clock,Utilities:{DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'utf8'},computeDigest:(alg,value)=>crypto.createHash(alg).update(value).digest(),base64EncodeWebSafe:b=>Buffer.from(b).toString('base64url')},PropertiesService:{getScriptProperties:()=>({getProperty:()=> 'mock'})},LockService:{getScriptLock:()=>({waitLock:()=>{assert(!held);held=true},releaseLock:()=>{held=false}})},SpreadsheetApp:{openById:()=>({getName:()=> 'ON AIR by the sea — Song Requests',getSheetByName:()=>sheet}),flush:()=>{}},console});
 vm.runInContext(fs.readFileSync(__dirname+'/setup-google-form.gs','utf8'),ctx);
 const set=t=>now=Date.parse('2026-12-31T'+t+'+08:00');
 const check=(t,expected)=>{set(t);assert.equal(ctx.getStatus().id||ctx.getStatus().state,expected);};
@@ -15,3 +15,16 @@ set('19:05:00');assert.match(ctx.submitRequest(p({message:'Test message'})).sess
 set('22:15:00');assert.match(ctx.submitRequest(p({song:'Test song',message:'Test message'})).session,/11:45/);
 set('23:05:00');assert.throws(()=>ctx.submitRequest(p({song:'test'})),/closed/);assert.match(ctx.submitRequest(one).session,/7:45/);assert.equal(records.length,3);assert(!held);
 console.log('PASS: 9 time boundaries; early/final rejection, OR validation, consent, length, 3 mock row writes, formula escaping, receipt retry, lock.');
+
+// Same device + same payload, new ID, within ten minutes, crossing first cutoff.
+const device='a'.repeat(32), other='b'.repeat(32);
+set('19:04:59');const original=p({device,song:'Same song',message:'Same message',from:'QA'});
+const firstReceipt=ctx.submitRequest(original);assert.equal(firstReceipt.content.song,'Same song');assert.equal(firstReceipt.received,'2026-12-31T11:04:59.000Z');
+set('19:05:00');const retry=ctx.submitRequest(original);const accidental=ctx.submitRequest({...original,id:p().id});
+assert.equal(retry.id,firstReceipt.id);assert.equal(accidental.id,firstReceipt.id);assert.equal(accidental.session,firstReceipt.session);assert.equal(records.length,4);
+assert.throws(()=>ctx.submitRequest({...original,song:'Different'}),/different content/);
+assert.match(ctx.submitRequest({...original,id:p().id,device:other}).session,/10:55/);
+assert.match(ctx.submitRequest({...original,id:p().id,message:'Different message'}).session,/10:55/);
+set('19:15:01');assert.match(ctx.submitRequest({...original,id:p().id}).session,/10:55/);
+set('23:05:00');assert.equal(ctx.submitRequest(original).id,firstReceipt.id);assert.equal(records.length,7);
+console.log('PASS: exact retries, same-device 10-minute dedupe across cutoff, different-device and distinct-content submissions, receipt payload/time, retry after closure.');
