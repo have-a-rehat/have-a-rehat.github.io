@@ -45,6 +45,18 @@ function safeCell_(s) { return /^[\s\u0000-\u001f]*[=+\-@']/.test(s) ? "'" + s :
 // A server-generated digest binds each receipt to its precise payload. No extra Sheet columns.
 const FIELDS = ['song','artist','message','from','to'];
 const DUP_WINDOW = 10 * 60 * 1000;
+// Persist aliases in private notes on the canonical Request ID cell. This preserves
+// the A:J schema, original receipt ID and session, without a second request row.
+const ALIAS_MARKER = 'ON_AIR_ALIAS_V1:';
+function aliases_(note) {
+  return String(note || '').split('\n').filter(line=>line.startsWith(ALIAS_MARKER))
+    .map(line=>line.slice(ALIAS_MARKER.length));
+}
+function rememberAlias_(sheet, rowIndex, note, id) {
+  if (aliases_(note).includes(id)) return;
+  sheet.getRange(rowIndex+2,1).setNote((note ? note+'\n' : '')+ALIAS_MARKER+id);
+  SpreadsheetApp.flush();
+}
 function digest_(clean) {
   return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
     JSON.stringify(FIELDS.map(k=>clean[k])), Utilities.Charset.UTF_8)).replace(/=+$/,'');
@@ -67,14 +79,29 @@ function submitRequest(p) {
     const rows = last>1 ? sheet.getRange(2,1,last-1,3).getValues() : [];
     const exact = rows.find(row=>String(row[0])===storedId);
     if (exact) return receipt_(storedId,exact[1],String(exact[2]),clean,true);
-    if (clean.device && rows.some(row=>String(row[0]).startsWith(clean.id+'.'+clean.device+'.')))
-      throw new Error('Request ID has already been used with different content.');
-    // Same device + exact payload, within 10 minutes, even across an intermediate cut-off.
-    const duplicate = suffix && rows.slice().reverse().find(row=>{
-      const age=received-new Date(row[1]).getTime();
-      return String(row[0]).endsWith(suffix) && age>=0 && age<=DUP_WINDOW;
-    });
-    if (duplicate) return receipt_(String(duplicate[0]),duplicate[1],String(duplicate[2]),clean,true);
+    if (clean.device) {
+      const prefix=clean.id+'.'+clean.device+'.';
+      if (rows.some(row=>String(row[0]).startsWith(prefix)))
+        throw new Error('Request ID has already been used with different content.');
+      const notes = last>1 ? sheet.getRange(2,1,last-1,1).getNotes().map(row=>row[0]) : [];
+      // Exact alias retries remain valid after the dedupe window and after closure.
+      const aliasIndex=notes.findIndex(note=>aliases_(note).includes(storedId));
+      if (aliasIndex>=0) {
+        const row=rows[aliasIndex];
+        if (!String(row[0]).endsWith(suffix)) throw new Error('Request storage is not configured.');
+        return receipt_(String(row[0]),row[1],String(row[2]),clean,true);
+      }
+      if (notes.some(note=>aliases_(note).some(id=>id.startsWith(prefix))))
+        throw new Error('Request ID has already been used with different content.');
+      // Same device + exact payload, within 10 minutes, across intermediate cut-offs.
+      for(let i=rows.length-1;i>=0;i--) {
+        const row=rows[i], age=received-new Date(row[1]).getTime();
+        if (String(row[0]).endsWith(suffix) && age>=0 && age<=DUP_WINDOW) {
+          rememberAlias_(sheet,i,notes[i],storedId);
+          return receipt_(String(row[0]),row[1],String(row[2]),clean,true);
+        }
+      }
+    }
     const allocation = sessionAt_(received);
     if (allocation.state !== 'open') throw new Error(allocation.state==='early'?'Requests open at 10:00 AM MYT on 31 December.':'Requests have closed.');
     sheet.appendRow([storedId,new Date(received),allocation.label,...FIELDS.map(k=>safeCell_(clean[k])),'Agreed',CONSENT_VERSION]);
@@ -100,3 +127,4 @@ function verifyOnAirSheet_() {
   if (sheet.getParent().getSpreadsheetTimeZone() !== 'Asia/Kuala_Lumpur') throw new Error('Set spreadsheet timezone to Asia/Kuala_Lumpur.');
   console.log('Song Requests sheet verified; header and timezone match.');
 }
+
