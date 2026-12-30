@@ -9,7 +9,9 @@ const SESSIONS = [
   {id: 'last', label: '11:45 PM · One Last Song', cutoff: Date.parse('2026-12-31T23:05:00+08:00')}
 ];
 const CONSENT_VERSION = '2026-12-30-v1';
-const HEADERS = ['Request ID','Received MYT','Session','Song','Artist','Message','From','To','Consent','Consent version','Status','Crew notes'];
+const HEADERS = ['Request ID','Received MYT','Session','Song','Artist','Message','From','To','Consent','Consent version'];
+// This title guards against accidentally pointing production at the isolated test sheet.
+const EXPECTED_BOOK_TITLE = 'ON AIR by the sea — Song Requests';
 function sessionAt_(ms) {
   if (ms < OPEN) return {state:'early', cutoff:OPEN};
   const session = SESSIONS.find(s=>ms<s.cutoff);
@@ -53,7 +55,7 @@ function submitRequest(p) {
     }
     const allocation = sessionAt_(received);
     if (allocation.state !== 'open') throw new Error(allocation.state==='early'?'Requests open at 10:00 AM MYT on 31 December.':'Requests have closed.');
-    sheet.appendRow([clean.id,new Date(received),allocation.label,...['song','artist','message','from','to'].map(k=>safeCell_(clean[k])),'Agreed',CONSENT_VERSION,'New','']);
+    sheet.appendRow([clean.id,new Date(received),allocation.label,...['song','artist','message','from','to'].map(k=>safeCell_(clean[k])),'Agreed',CONSENT_VERSION]);
     SpreadsheetApp.flush();
     return {ok:true,id:clean.id,session:allocation.label};
   } finally { lock.releaseLock(); }
@@ -61,26 +63,18 @@ function submitRequest(p) {
 function responseSheet_() {
   const id = PropertiesService.getScriptProperties().getProperty('ON_AIR_SHEET_ID');
   if (!id) throw new Error('Requests are not connected. Please speak to our crew.');
-  return SpreadsheetApp.openById(id).getSheetByName('Crew Dashboard');
+  const book = SpreadsheetApp.openById(id);
+  if (book.getName() !== EXPECTED_BOOK_TITLE) throw new Error('Request storage is not configured.');
+  const sheet = book.getSheetByName('Song Requests');
+  if (!sheet) throw new Error('Request storage is not configured.');
+  return sheet;
 }
-// Run manually once from the editor; never accessible via google.script.run.
-function setupOnAirCrewDashboard_() {
-  const lock=LockService.getScriptLock(); lock.waitLock(15000);
-  try {
-    const props=PropertiesService.getScriptProperties();
-    const id=props.getProperty('ON_AIR_SHEET_ID');
-    if(id){console.log('Existing private crew dashboard: '+SpreadsheetApp.openById(id).getUrl());return;}
-    const book=SpreadsheetApp.create('ON AIR by the sea — Private Crew Dashboard');
-    book.setSpreadsheetTimeZone('Asia/Kuala_Lumpur');
-    const sheet=book.getSheets()[0]; sheet.setName('Crew Dashboard');
-    sheet.getRange(1,1,1,HEADERS.length).setValues([HEADERS]).setBackground('#203d48').setFontColor('#ffffff').setFontWeight('bold');
-    sheet.setFrozenRows(1);
-    sheet.getRange(2,2,sheet.getMaxRows()-1,1).setNumberFormat('dd mmm yyyy hh:mm:ss');
-    sheet.getRange(2,11,sheet.getMaxRows()-1,1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['New','Reviewed','Selected','Played','Skipped'],true).setAllowInvalid(false).build());
-    sheet.getRange(1,1,sheet.getMaxRows(),HEADERS.length).createFilter();
-    sheet.setColumnWidth(6,380); sheet.setColumnWidth(3,240); sheet.setColumnWidth(12,250);
-    sheet.getRange(2,4,sheet.getMaxRows()-1,5).setWrap(true);
-    props.setProperty('ON_AIR_SHEET_ID',book.getId());
-    console.log('Private crew dashboard: '+book.getUrl());
-  } finally {lock.releaseLock();}
+// Owner-only preflight (private helper, not callable from public Web app).
+// Set ON_AIR_SHEET_ID in Project Settings > Script properties first.
+function verifyOnAirSheet_() {
+  const sheet = responseSheet_();
+  const actual = sheet.getRange(1,1,1,HEADERS.length).getValues()[0];
+  if (actual.join('|') !== HEADERS.join('|')) throw new Error('Unexpected headers; do not deploy.');
+  if (sheet.getParent().getSpreadsheetTimeZone() !== 'Asia/Kuala_Lumpur') throw new Error('Set spreadsheet timezone to Asia/Kuala_Lumpur.');
+  console.log('Song Requests sheet verified; header and timezone match.');
 }
