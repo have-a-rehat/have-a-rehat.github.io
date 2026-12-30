@@ -22,6 +22,8 @@
     @media(max-width:420px){.wrap{width:calc(100% - 30px)}.hero{padding-top:35px}.clock{gap:6px}.clock-unit strong{font-size:25px}.countdown .wrap{justify-content:center;text-align:center;gap:14px}.sessions li{padding:11px 4px}.sessions li b{font-size:14px}.sessions li span{font-size:10px}.programme li{grid-template-columns:91px minmax(0,1fr);gap:8px}.programme time{font-size:11px}.programme h3{font-size:15px}.nav .wrap{gap:7px}.btn{padding-inline:8px;font-size:13px}}
     @media(max-width:320px){.wrap{width:calc(100% - 24px)}.hero h1{font-size:60px}.clock{gap:4px}.clock-unit{min-width:35px}.sessions li b{font-size:12px}.programme li{grid-template-columns:75px 1fr}.experiences{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  
+    .request-status strong{font:italic 24px/1.2 var(--serif);color:var(--ink)}.request-status .eyebrow,.live-kicker{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:5px}.request-status #request-time-left{color:var(--red);font-weight:800;font-variant-numeric:tabular-nums}.live-panel{background:var(--white);border:1px solid var(--rule);padding:19px;margin:0 0 18px}.live-panel h3{font:normal 24px/1.2 var(--serif);margin:0 0 5px}.live-panel p{margin:5px 0;font-size:13px;color:var(--muted)}.live-panel progress{width:100%;height:9px;accent-color:var(--red);display:block;margin:13px 0}.reminders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}.reminder{background:var(--white);border:1px solid var(--rule);padding:13px}.reminder b{display:block;font-size:14px}.reminder p{margin:5px 0 0;font-size:12px;color:var(--muted)}.reminder.urgent{border-color:var(--red);box-shadow:inset 3px 0 var(--red)}.programme li.is-completed{background:transparent;color:#687471}.programme li.is-completed h3{color:#687471}.programme li.is-completed p{color:#687471}.programme li.is-next{border-left:3px solid var(--ink);padding-left:8px}.programme .state-label{display:block;margin-top:6px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}.programme li.is-current .state-label{color:var(--red)}.programme li.is-current[data-kind~="fireworks"] .state-label{color:var(--gold)}.embedded-form{height:1000px;margin-top:12px}.request-card{border:1px solid var(--rule);padding:19px;background:var(--white)}.request-card h3{font:italic 27px Georgia,serif;margin:0 0 8px}.consent-summary{font-size:12px;color:var(--muted)}@media(max-width:480px){.reminders{grid-template-columns:1fr}.embedded-form{height:1310px}.request-card{padding:12px}}
   </style>
 </head>
 <body>
@@ -50,26 +52,24 @@
     <section id="requests"><div class="wrap">
       <div class="section-head"><h2>Put it on air.</h2><small>Song requests<br>&amp; dedications</small></div>
       <p class="request-intro">If 2026 had one last song, what would you choose? Request a song, leave a message, or dedicate a little something to someone. <span lang="zh-Hant">如果 2026 有一首片尾曲，你會選哪一首？又會想起誰？</span></p>
-      <div class="request-status" role="status"><strong id="request-status-title">Song submissions open at 5:00 PM.</strong><p id="request-status-detail">31 December · All times in Malaysia time (MYT).</p></div>
+      <div class="request-status"><div class="eyebrow">Next ON AIR session</div><strong id="request-status-title">Song submissions open at 10:00 AM.</strong><p id="request-status-detail">31 December · All times in Malaysia time (MYT).</p><p id="request-time-left"></p></div>
       <ul class="sessions" aria-label="Request sessions and deadlines">
         <li id="session-1"><span class="session-name">First<br>ON AIR</span><b>7:45 PM</b><span>Cut-off 7:05 PM</span></li>
         <li id="session-2"><span class="session-name">Late-night<br>dedications</span><b>10:55 PM</b><span>Cut-off 10:15 PM</span></li>
         <li id="session-3"><span class="session-name">One last<br>song</span><b>11:45 PM</b><span>Cut-off 11:05 PM</span></li>
       </ul>
-      <!-- Replace data-form-url with the published Google Forms responder link, not the owner/editor URL. -->
+      <!-- Configure only the deployed Apps Script public /exec URL. Never use a spreadsheet or editor link. -->
       <div id="request-form" data-form-url="">
-        <div id="form-unavailable" class="error" role="note">Online submissions are not available yet. Please check with our ON AIR crew at the venue.</div>
-        <div class="requests-actions" id="form-actions" hidden>
-          <a id="open-form" class="btn primary" target="_blank" rel="noopener noreferrer">Request a song / Leave a message</a>
-          <button id="embed-form" type="button" class="btn secondary" aria-expanded="false" aria-controls="form-frame-box">Fill in the form here</button>
-        </div>
-        <div id="form-frame-box" hidden></div>
-        <noscript><p class="caption">Please enable JavaScript to see live submission status and access online requests.</p></noscript>
+        <div id="form-unavailable" class="request-card"><div class="live-kicker">Request card</div><h3>Pick a song. Leave a message.</h3><p>Song or message, or both. Names are optional.</p><p class="consent-summary">Selected names and messages may be read aloud. ON AIR sessions will be recorded and may be published in future; publication is not guaranteed. Please avoid private, sensitive, offensive or inappropriate content.</p><p class="consent-summary" lang="zh-Hant">點歌、留言或兩者皆可。若獲選，名字與留言可能公開唸出；台上內容將錄製，日後可能發布，但不保證。請勿填寫私密、敏感或不當內容。</p><div class="error" role="note">Online submissions are not connected yet. Please check with our crew.</div></div>
+        <div id="form-actions" hidden><a id="open-form" class="btn secondary" target="_blank" rel="noopener noreferrer">Open request card in a new tab</a><iframe id="form-frame" class="embedded-form" title="ON AIR request card" loading="lazy"></iframe></div>
+        <noscript><p class="caption">Please enable JavaScript to access requests.</p></noscript>
       </div>
-      <p class="caption">Our host will select requests for the upcoming sessions. Submission does not guarantee a song or message will be played on air. Please avoid including private or sensitive details in your message.</p>
+      <p class="caption">Our host will select submissions. Sending a request does not guarantee it will be broadcast. Requests automatically move to the next session at each cut-off; the final cut-off is 11:05 PM.</p>
     </div></section>
     <section id="programme"><div class="wrap">
       <div class="section-head"><h2>Tonight's programme.</h2><small>31 Dec<br>Malaysia time</small></div>
+      <div class="live-panel"><div class="live-kicker">Scheduled now · Malaysia time</div><h3 id="now-title">Loading programme…</h3><p id="now-detail"></p><progress id="now-progress" max="100" value="0" aria-label="Scheduled segment progress" hidden></progress><p id="next-title"></p></div>
+      <div class="reminders"><div class="reminder" id="cutoff-reminder"><div class="live-kicker">Song requests</div><b id="cutoff-title"></b><p id="cutoff-detail"></p></div><div class="reminder" id="gift-reminder"><div class="live-kicker">Mirror keychain collection</div><b id="gift-title"></b><p id="gift-detail"></p></div></div>
       <div class="filters" id="filters" hidden aria-label="Filter programme">
         <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="filter" data-filter="music" aria-pressed="false">Live music</button>
@@ -77,7 +77,8 @@
         <button type="button" class="filter" data-filter="giveaway" aria-pressed="false">Giveaways</button>
       </div>
       <ol class="programme" id="programme-list">
-        <li data-start="17:00" data-end="18:00" data-kind="experience requests"><time datetime="2026-12-31T17:00:00+08:00">5:00 PM</time><div><h3>Sunset Market · Photo Spot · Song Request Submissions Open</h3><p>Browse the market, visit the Next Stop, 2027 photo spot and send a song or dedication.</p></div></li>
+        <li data-start="10:00" data-kind="requests opening"><time datetime="2026-12-31T10:00:00+08:00">10:00 AM</time><div><h3>Song requests &amp; dedications open</h3><p>Send a song, a message, or both before the next cut-off.</p></div></li>
+        <li data-start="17:00" data-end="18:00" data-kind="experience requests"><time datetime="2026-12-31T17:00:00+08:00">5:00 PM</time><div><h3>Sunset Market · Photo Spot</h3><p>Browse the market, visit the Next Stop, 2027 photo spot and send a song or dedication.</p></div></li>
         <li data-start="18:00" data-end="18:45" data-kind="music experience"><time datetime="2026-12-31T18:00:00+08:00">6:00–6:45 PM</time><div><h3>Sunset Acoustic &amp; Instant Photobooth Open</h3><p>Opening acoustic set · Crystal. Instant Photobooth open 6:00 PM–12:30 AM.</p></div></li>
         <li data-start="18:55" data-end="19:10" data-kind="music"><time datetime="2026-12-31T18:55:00+08:00">6:55–7:10 PM</time><div><h3>Sax at Sundown</h3><p>Ease into the evening with Shahredza.</p></div></li>
         <li data-start="19:05" data-kind="requests cutoff"><time datetime="2026-12-31T19:05:00+08:00">7:05 PM</time><div><h3>First ON AIR session · Request cut-off</h3><p>Last call for the 7:45 PM session.</p></div></li>
@@ -120,58 +121,28 @@
     'use strict';
     const $ = id => document.getElementById(id);
     const toTime = hhmm => Date.parse((hhmm < '05:00' ? '2027-01-01' : '2026-12-31') + 'T' + hhmm + ':00+08:00');
-    const opening = toTime('17:00'), midnight = toTime('00:00'), ending = toTime('00:30');
+    const opening = toTime('10:00'), midnight = toTime('00:00'), ending = toTime('00:30');
     const sessions = [
       {cutoff:toTime('19:05'),label:'7:45 PM',deadline:'7:05 PM'},
       {cutoff:toTime('22:15'),label:'10:55 PM',deadline:'10:15 PM'},
       {cutoff:toTime('23:05'),label:'11:45 PM',deadline:'11:05 PM'}
     ];
     const rows = [...$('programme-list').querySelectorAll('li')];
-    const actions = $('form-actions'), frameBox = $('form-frame-box'), embedButton = $('embed-form'), unavailable = $('form-unavailable');
-    let formURL = null;
-    try {
-      const candidate = new URL($('request-form').dataset.formUrl);
-      const isGoogleForm = candidate.protocol === 'https:' && !candidate.username && !candidate.password && !candidate.port &&
-        ((candidate.hostname === 'docs.google.com' && /^\/forms\/d\/(?:e\/)?[A-Za-z0-9_-]+\/viewform\/?$/.test(candidate.pathname)) ||
-          (candidate.hostname === 'forms.gle' && /^\/[A-Za-z0-9_-]+\/?$/.test(candidate.pathname)));
-      if (isGoogleForm) formURL = candidate;
-    } catch (_) { /* An unset or invalid responder URL must never report a successful submission. */ }
-    if (formURL) {
-      $('open-form').href = formURL.href;
-      embedButton.hidden = formURL.hostname !== 'docs.google.com';
-    }
-    function showFrame(show) {
-      frameBox.hidden = !show;
-      embedButton.setAttribute('aria-expanded', String(show));
-      embedButton.textContent = show ? 'Hide embedded form' : 'Fill in the form here';
-      if (show && formURL && !frameBox.firstElementChild) {
-        const url = new URL(formURL.href); url.searchParams.set('embedded','true');
-        const iframe = document.createElement('iframe');
-        iframe.className = 'embedded-form'; iframe.title = 'ON AIR song request and dedication form';
-        iframe.src = url.href; iframe.loading = 'lazy';
-        frameBox.append(iframe);
-      }
-    }
-    embedButton.addEventListener('click', () => showFrame(frameBox.hidden));
-    let previouslyOpen = false;
-    function updateRequest(now) {
-      const index = sessions.findIndex(s => now < s.cutoff);
-      const active = now >= opening && index !== -1;
-      sessions.forEach((s,i) => {
-        $('session-' + (i+1)).classList.toggle('next', active && i===index);
-        $('session-' + (i+1)).classList.toggle('closed', now>=s.cutoff);
-      });
-      let title, detail;
-      if (now < opening) { title = 'Song submissions open at 5:00 PM.'; detail = '31 December · All times in Malaysia time (MYT).'; }
-      else if (index === -1) { title = 'Song submissions have closed.'; detail = 'Thank you for being part of our night by the sea.'; }
-      else if (!formURL) { title = 'Next ON AIR session: ' + sessions[index].label; detail = 'Request cut-off: ' + sessions[index].deadline + ' · online form not connected yet.'; }
-      else { title = 'Requests open · Next ON AIR session: ' + sessions[index].label; detail = 'Submit before ' + sessions[index].deadline + ' (MYT).'; }
-      if ($('request-status-title').textContent !== title) $('request-status-title').textContent = title;
-      if ($('request-status-detail').textContent !== detail) $('request-status-detail').textContent = detail;
-      actions.hidden = !active || !formURL;
-      unavailable.hidden = !!formURL || index === -1;
-      if (!active && previouslyOpen) { showFrame(false); frameBox.replaceChildren(); }
-      previouslyOpen = active;
+    const actions=$('form-actions'), unavailable=$('form-unavailable'), frame=$('form-frame');
+    let formURL=null;
+    try { const u=new URL($('request-form').dataset.formUrl); if(u.origin==='https://script.google.com' && /^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)&&!u.username&&!u.password)formURL=u; } catch(_){}
+    if(formURL){$('open-form').href=formURL.href;frame.src=formURL.href;actions.hidden=false;unavailable.hidden=true;}
+    const duration=ms=>{const m=Math.max(0,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+' min';};
+    const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
+    function updateRequest(now){
+      const i=sessions.findIndex(s=>now<s.cutoff), active=now>=opening&&i>=0;
+      sessions.forEach((s,j)=>{$('session-'+(j+1)).classList.toggle('next',active&&i===j);$('session-'+(j+1)).classList.toggle('closed',now>=s.cutoff);});
+      if(now<opening){put('request-status-title','Opens at 10:00 AM');put('request-status-detail','31 December · Malaysia time');put('request-time-left','Opens in '+duration(opening-now));}
+      else if(i<0){put('request-status-title','Song submissions closed');put('request-status-detail','Thank you for tuning in.');put('request-time-left','');}
+      else{put('request-status-title',sessions[i].label);put('request-status-detail','Submit before '+sessions[i].deadline+' MYT · '+(i===2?'Final cut-off':'Later submissions move to the next session'));put('request-time-left',duration(sessions[i].cutoff-now)+' left');}
+      $('cutoff-reminder').classList.toggle('urgent',active&&sessions[i].cutoff-now<=900000);
+      put('cutoff-title',active?sessions[i].deadline+' · '+duration(sessions[i].cutoff-now)+' left':now<opening?'Opens at 10:00 AM':'Submissions closed');
+      put('cutoff-detail',active?'For '+sessions[i].label+' ON AIR'+(i===2?' · Final chance':' · Requests remain open afterwards'):'31 December · Malaysia time');
     }
     function updateCountdown(now) {
       if (now >= midnight) {
@@ -180,26 +151,37 @@
         $('countdown-note').textContent = now < ending ? 'Enjoy the rest of tonight by the sea.' : 'Thank you for tuning in.';
         return;
       }
+      $('clock').hidden=false; $('countdown-title').textContent='Midnight by the sea.'; $('countdown-note').textContent='Countdown to 12 midnight · Malaysia time';
       const total = Math.max(0, Math.floor((midnight-now)/1000));
       const d = Math.floor(total/86400);
       $('days-unit').hidden = $('days-colon').hidden = d === 0;
       const values = {days:d,hours:Math.floor(total%86400/3600),minutes:Math.floor(total%3600/60),seconds:total%60};
       Object.entries(values).forEach(([id,value]) => $(id).textContent = String(value).padStart(2,'0'));
     }
-    function updateProgramme(now) {
-      rows.forEach(row => {
-        const start = toTime(row.dataset.start);
-        const end = row.dataset.end ? toTime(row.dataset.end) : start + 60000;
-        const isCurrent = now >= start && now < end;
-        row.classList.toggle('is-current',isCurrent);
-        const existing = row.querySelector('.live-label');
-        if (isCurrent && !existing) {
-          const label = document.createElement('span'); label.className = 'live-label'; label.textContent = 'Scheduled now';
-          row.firstElementChild.append(document.createElement('br'),label);
-        } else if (!isCurrent && existing) {
-          existing.previousElementSibling?.remove(); existing.remove();
-        }
+    const schedule=rows.map(row=>({row,start:toTime(row.dataset.start),end:row.dataset.end?toTime(row.dataset.end):null,kind:row.dataset.kind,title:row.querySelector('h3').textContent,time:row.querySelector('time').textContent}));
+    function updateProgramme(now){
+      const current=schedule.filter(s=>s.end!==null&&now>=s.start&&now<s.end);
+      const focus=current[current.length-1], next=schedule.find(s=>s.start>now&&!s.kind.includes('cutoff'));
+      const exact=schedule.find(s=>s.end===null&&now>=s.start&&now<s.start+60000&&!s.kind.includes('cutoff')&&!s.kind.includes('opening'));
+      put('now-title',exact?exact.title:focus?focus.title:now<toTime('17:00')?'The evening starts at 5:00 PM':now>=ending?'Thank you for tuning in.':'Between scheduled segments');
+      put('now-detail',exact?'Scheduled at '+exact.time+' · Duration not specified':focus?focus.time+' · '+duration(focus.end-now)+' remaining':'Follow on-site announcements.');
+      $('now-progress').hidden=!focus||!!exact;
+      if(focus)$('now-progress').value=100*(now-focus.start)/(focus.end-focus.start);
+      put('next-title',next?'Up next · '+next.time+' — '+next.title:'No further scheduled activities.');
+      schedule.forEach(s=>{
+        const ongoing=s.end!==null&&now>=s.start&&now<s.end, due=s.end===null&&now>=s.start&&now<s.start+60000;
+        const done=s.end!==null?now>=s.end:now>=s.start+60000;
+        s.row.classList.toggle('is-current',ongoing||due);
+        s.row.classList.toggle('is-completed',done);s.row.classList.toggle('is-next',s===next);
+        let l=s.row.querySelector('.state-label');if(!l){l=document.createElement('span');l.className='state-label';s.row.querySelector('time').append(l);}
+        const label=ongoing?'Scheduled now':due?'Scheduled at this time':done?(s.kind.includes('cutoff')?'Cut-off passed':'Completed · scheduled'):s===next?'Up next':'';
+        if(l.textContent!==label)l.textContent=label;
       });
+      const gift=schedule.find(s=>s.kind.includes('giveaway')&&now<s.end);
+      const open=gift&&now>=gift.start;
+      $('gift-reminder').classList.toggle('urgent',!!gift&&(open||gift.start-now<=900000));
+      put('gift-title',gift?(open?'Scheduled collection open · '+duration(gift.end-now)+' left':gift.time+' · In '+duration(gift.start-now)):'All collection windows ended');
+      put('gift-detail',gift?'Beside the Instant Photobooth · While stocks last.':'Thank you for checking in.');
     }
     const filters = [...$('filters').querySelectorAll('button')];
     $('filters').hidden=false;
@@ -214,3 +196,4 @@
   </script>
 </body>
 </html>
+
