@@ -47,5 +47,18 @@ $('form').addEventListener('submit',e=>e.preventDefault());$('submit').addEventL
 $('another').addEventListener('click',()=>{saved.receipt=null;saved.pending=null;saved.draft={};persist();$('form').reset();$('success').hidden=true;$('form').hidden=false;$('result').textContent='';render();refresh()});
 $('copy').addEventListener('click',async()=>{const r=saved.receipt;if(!r)return;const text=['ON AIR by the sea',...fields.filter(k=>r.content[k]).map(k=>k.toUpperCase()+': '+r.content[k]),r.session,'Received: '+receiptTime(r)+' MYT','Request ID: '+r.id.split('.')[0]].join('\n');try{await navigator.clipboard.writeText(text);$('copy-status').textContent='Copied / 已複製';}catch(_){const ta=document.createElement('textarea');ta.value=text;$('copy-status').replaceChildren(ta);ta.select();$('copy-status').append('Select and copy / 選取並複製');}});
 restore();refresh();setInterval(refresh,5000);
+// Measure actual content, not document scrollHeight (which cannot shrink while embedded).
+// Keep the existing fixed-height fallback if the host does not support this message.
+if(window.top!==window&&typeof document.querySelector==='function'){
+ const main=document.querySelector('main');let lastHeight=0,resizeQueued=false;
+ const reportHeight=()=>{resizeQueued=false;if(!main)return;const h=Math.ceil(main.getBoundingClientRect().height);if(Number.isSafeInteger(h)&&h>=160&&h<=12000&&h!==lastHeight){lastHeight=h;message('resize',{height:h});}};
+ const queueHeight=()=>{if(resizeQueued)return;resizeQueued=true;window.requestAnimationFrame(reportHeight);};
+ if(main&&typeof window.requestAnimationFrame==='function'){
+   if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(queueHeight);observer.observe(main);}
+   window.addEventListener('resize',queueHeight);window.addEventListener('pageshow',()=>{lastHeight=0;queueHeight();});
+   if(document.fonts?.ready)document.fonts.ready.then(queueHeight).catch(()=>{});
+   queueHeight();
+ }
+}
 })();
 </script></body></html>
