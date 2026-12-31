@@ -61,7 +61,7 @@
       <!-- Configure only the deployed Apps Script public /exec URL. Never use a spreadsheet or editor link. -->
       <div id="request-form" data-form-url="https://script.google.com/macros/s/AKfycbxtoLgzvd9t10_iHofWYDZY5wu_nZ8R0B5342YPgNvn8kEfu97CyzCzXjpP2pcMRT1ZsA/exec">
         <div id="form-unavailable" class="request-card"><div class="live-kicker">Request card</div><h3>Pick a song. Leave a message.</h3><p>Song or message, or both. Names are optional.</p><p class="consent-summary">Selected names and messages may be read aloud. ON AIR sessions will be recorded and may be published in future; publication is not guaranteed. Please avoid private, sensitive, offensive or inappropriate content.</p><p class="consent-summary" lang="zh-Hant">點歌、留言或兩者皆可。若獲選，名字與留言可能公開唸出；台上內容將錄製，日後可能發布，但不保證。請勿填寫私密、敏感或不當內容。</p><div class="error" role="note">Online submissions are not connected yet. Please check with our crew.</div></div>
-        <div id="form-actions" hidden><a id="open-form" class="btn secondary" target="_blank" rel="noopener noreferrer">Open request card in a new tab</a><iframe id="form-frame" class="embedded-form" title="ON AIR request card" loading="lazy"></iframe></div>
+        <div id="form-actions" hidden><iframe id="form-frame" class="embedded-form" title="ON AIR request card" loading="lazy"></iframe></div>
         <noscript><p class="caption">Please enable JavaScript to access requests.</p></noscript>
       </div>
       <p class="caption">Our host will select submissions. Sending a request does not guarantee it will be broadcast. Requests automatically move to the next session at each cut-off; the final cut-off is 11:05 PM.</p>
@@ -149,7 +149,7 @@
         }
       }catch(_){}
     });
-    if(formURL){$('open-form').href=formURL.href;frame.src=formURL.href;actions.hidden=false;unavailable.hidden=true;}
+    if(formURL){frame.src=formURL.href;actions.hidden=false;unavailable.hidden=true;}
     const duration=ms=>{const m=Math.max(0,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+' min';};
     const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
     function updateRequest(now){
