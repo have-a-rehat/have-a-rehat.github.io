@@ -55,7 +55,7 @@
       <div class="request-status"><div class="eyebrow">Next ON AIR session</div><strong id="request-status-title">Song submissions open at 10:00 AM.</strong><p id="request-status-detail">31 December · All times in Malaysia time (MYT).</p><p id="request-time-left"></p></div>
       <ul class="sessions" aria-label="Request sessions and deadlines">
         <li id="session-1"><span class="session-name">First<br>ON AIR</span><b>7:45 PM</b><span>Cut-off 7:05 PM</span></li>
-        <li id="session-2"><span class="session-name">Late-night<br>dedications</span><b>10:55 PM</b><span>Cut-off 10:15 PM</span></li>
+        <li id="session-2"><span class="session-name">Late-night<br>dedications</span><b>10:50 PM</b><span>Cut-off 10:15 PM</span></li>
         <li id="session-3"><span class="session-name">One last<br>song</span><b>11:45 PM</b><span>Cut-off 11:05 PM</span></li>
       </ul>
       <!-- Configure only the deployed Apps Script public /exec URL. Never use a spreadsheet or editor link. -->
@@ -90,9 +90,9 @@
         <li data-start="21:05" data-end="21:20" data-kind="music"><time datetime="2026-12-31T21:05:00+08:00">9:05–9:20 PM</time><div><h3>Moonlit Sax</h3><p>Shahredza.</p></div></li>
         <li data-start="21:30" data-end="21:45" data-kind="music"><time datetime="2026-12-31T21:30:00+08:00">9:30–9:45 PM</time><div><h3>Nightfall in Harmony</h3><p>Clarinet Ensemble.</p></div></li>
         <li data-start="21:45" data-end="21:55" data-kind="giveaway"><time datetime="2026-12-31T21:45:00+08:00">9:45–9:55 PM</time><div><h3>“You're ON AIR” · Mirror Keychain Giveaway 3</h3><p>Beside the Instant Photobooth, while stocks last.</p></div></li>
-        <li data-start="21:55" data-end="00:30" data-kind="music requests"><time datetime="2026-12-31T21:55:00+08:00">9:55 PM–12:30 AM</time><div><h3>Live by the Sea · Into 2027</h3><p>Live sets, ON AIR dedications and the midnight countdown · Chloe Toh Live Band.</p></div></li>
-        <li data-start="22:15" data-kind="requests cutoff"><time datetime="2026-12-31T22:15:00+08:00">10:15 PM</time><div><h3>Second ON AIR session · Request cut-off</h3><p>Last call for the 10:55 PM session.</p></div></li>
-        <li data-start="22:55" data-kind="requests"><time datetime="2026-12-31T22:55:00+08:00">10:55 PM</time><div><h3>ON AIR · Late-Night Dedications</h3><p>Selected songs and listener messages.</p></div></li>
+        <li data-start="21:55" data-end="22:40" data-kind="music"><time datetime="2026-12-31T21:55:00+08:00">9:55–10:40 PM</time><div><h3>Live by the Sea · Into 2027</h3><p>Live performance · Chloe Toh Live Band.</p></div></li>
+        <li data-start="22:15" data-kind="requests cutoff"><time datetime="2026-12-31T22:15:00+08:00">10:15 PM</time><div><h3>Second ON AIR session · Request cut-off</h3><p>Last call for the 10:50 PM session.</p></div></li>
+        <li data-start="22:50" data-end="23:35" data-kind="music requests"><time datetime="2026-12-31T22:50:00+08:00">10:50–11:35 PM</time><div><h3>ON AIR · Late-Night Dedications</h3><p>Selected songs and listener messages · Chloe Toh Live Band.</p></div></li>
         <li data-start="23:05" data-kind="requests cutoff"><time datetime="2026-12-31T23:05:00+08:00">11:05 PM</time><div><h3>Final ON AIR session · Request cut-off</h3><p>Last call for the 11:45 PM session.</p></div></li>
         <li data-start="23:40" data-end="23:45" data-kind="giveaway"><time datetime="2026-12-31T23:40:00+08:00">11:40–11:45 PM</time><div><h3>“You're ON AIR” · Mirror Keychain Giveaway 4</h3><p>Beside the Instant Photobooth, while stocks last.</p></div></li>
         <li data-start="23:45" data-end="00:00" data-kind="requests"><time datetime="2026-12-31T23:45:00+08:00">11:45 PM–12:00 AM</time><div><h3>ON AIR · One Last Song Before 2027</h3><p>Final dedications and the midnight countdown.</p></div></li>
@@ -124,7 +124,7 @@
     const opening = toTime('10:00'), midnight = toTime('00:00'), ending = toTime('00:30');
     const sessions = [
       {cutoff:toTime('19:05'),label:'7:45 PM',deadline:'7:05 PM'},
-      {cutoff:toTime('22:15'),label:'10:55 PM',deadline:'10:15 PM'},
+      {cutoff:toTime('22:15'),label:'10:50 PM',deadline:'10:15 PM'},
       {cutoff:toTime('23:05'),label:'11:45 PM',deadline:'11:05 PM'}
     ];
     const rows = [...$('programme-list').querySelectorAll('li')];
