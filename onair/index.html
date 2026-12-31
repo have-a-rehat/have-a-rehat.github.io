@@ -137,6 +137,12 @@
     window.addEventListener('message',e=>{
       let u;try{u=new URL(e.origin);}catch(_){return;}
       if(u.protocol!=='https:'||!(u.hostname==='script.google.com'||/(?:^|[.-])script\.googleusercontent\.com$/.test(u.hostname))||!ownFormWindow(e.source)||e.data?.scope!==STORE)return;
+      // Height is accepted only from the authenticated embedded form window, never from unrelated frames.
+      if(e.data.type==='resize'){
+        const height=e.data.data?.height;
+        if(Number.isSafeInteger(height)&&height>=160&&height<=12000){frame.style.height=(height+48)+'px';}
+        return;
+      }
       const send=(type,data)=>e.source.postMessage({scope:STORE,type,data},e.origin);
       try{
         let prior=JSON.parse(localStorage.getItem(STORE)||'null');
